@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ramayana explicado</title>
+<style>
+/* VOICE: sereno, didático, preciso — um caderno de estudo bem editado.
+   IDEA: o fio do Dharma que atravessa as contas de um colar (a imagem da própria aula): cada bloco é uma conta.
+   PICTURE: mapas mentais vivos, elenco ilustrado, a jornada como linha de metrô de Ayodhya a Lanka.
+   COLOUR and TYPE: Apple puro — fonte do sistema, cinzas Apple, azul #0071E3 dominante, laranja açafrão de apoio, índigo para a checagem.
+   LAYOUT: sumário lateral fixo no desktop, gaveta lateral no celular; conteúdo em coluna de leitura até 760px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F5F7,#000);--card:light-dark(#FFF,#1C1C1E);--soft:light-dark(#F2F2F4,#2C2C2E);
+--ink:light-dark(#1D1D1F,#F5F5F7);--mut:light-dark(#6E6E73,#A1A1A6);--line:light-dark(#E3E3E8,#38383A);
+--blue:light-dark(#0071E3,#2997FF);--blue-s:light-dark(#E8F1FC,#0A2540);
+--ora:light-dark(#C75F00,#FF9F0A);--ora-s:light-dark(#FFF3E5,#3A2507);
+--ind:light-dark(#4B49C8,#7D7AFF);--ind-s:light-dark(#EEEEFC,#1E1D44);
+--grn:light-dark(#1E8E3E,#30D158);--grn-s:light-dark(#E7F6EB,#0E2E18);
+--pink:light-dark(#C2185B,#FF6482);--pink-s:light-dark(#FCE8EF,#3A1220);
+--teal:light-dark(#0A7E8C,#40C8E0);--teal-s:light-dark(#E3F5F7,#0B2C31);
+--skin:#E6B98F;--vis:#4D7FE0;--gold:#E2A93B;
+--sh:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06);
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+h1,h2,h3,h4{letter-spacing:-.015em;text-wrap:balance;margin:0}
+p{margin:0 0 14px}
+.prog{position:fixed;top:0;left:0;height:3px;background:var(--blue);width:0;z-index:60}
+/* barra superior */
+.bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:10px max(4vw,16px);
+background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
+.bar b{font-size:15px;font-weight:600}.bar span{color:var(--mut);font-size:14px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tocbtn{display:none;border:0;background:var(--soft);color:var(--ink);font:600 15px var(--font);border-radius:999px;padding:0 16px;min-height:40px;cursor:pointer}
+/* layout */
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+nav.toc{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;padding:24px 0 40px}
+nav.toc h2{font-size:13px;color:var(--mut);font-weight:600;margin:0 0 10px}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li a{display:block;padding:7px 12px;border-radius:10px;color:var(--ink);font-size:14.5px;line-height:1.35}
+nav.toc li a small{display:block;color:var(--mut);font-size:12.5px}
+nav.toc li a:hover{background:var(--soft);text-decoration:none}
+nav.toc li a.on{background:var(--blue-s);color:var(--blue)}
+nav.toc li.sub a{padding-left:24px;font-size:13.5px}
+main{padding:28px 0 90px;max-width:820px;width:100%}
+.scrim{display:none}
+@media (max-width:999px){
+ .shell{grid-template-columns:minmax(0,1fr);gap:0}
+ .tocbtn{display:inline-block}
+ nav.toc{position:fixed;top:0;left:0;bottom:0;width:min(86vw,340px);max-height:none;z-index:80;background:var(--card);padding:22px 16px 40px;transform:translateX(-102%);transition:transform .28s ease;box-shadow:var(--sh)}
+ body.open nav.toc{transform:none}
+ body.open .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:70}
+ main{margin:0 auto}
+}
+/* hero */
+.hero{padding:26px 0 8px}
+.kick{color:var(--ora);font-weight:600;font-size:15px;margin:0 0 6px}
+.hero h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;font-weight:700}
+.hero .lead{font-size:clamp(18px,2.2vw,21px);color:var(--mut);margin:14px 0 18px;max-width:60ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.pill{font-size:13.5px;padding:5px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--mut)}
+.pill b{color:var(--ink);font-weight:600}
+/* colar */
+.necklace{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:22px 18px 18px;margin:0 0 30px}
+.necklace .thread{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.necklace .thread:before{content:"";position:absolute;left:6%;right:6%;top:34px;height:2px;background:linear-gradient(90deg,var(--ora),var(--blue))}
+.bead{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink);font-size:13px;line-height:1.3;padding:0 2px}
+.bead:hover{text-decoration:none}
+.bead i{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:var(--soft);border:3px solid var(--card);box-shadow:0 0 0 2px var(--line);margin-bottom:8px;overflow:hidden}
+.bead:hover i{box-shadow:0 0 0 2px var(--blue)}
+.bead i svg{width:64px;height:64px}
+.bead em{font-style:normal;color:var(--mut);font-size:12px}
+.necklace p{margin:14px 4px 0;font-size:14px;color:var(--mut);text-align:center}
+@media (max-width:600px){.necklace .thread{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}.necklace .thread:before{display:none}}
+/* seções */
+section.blk{margin:56px 0 0;scroll-margin-top:72px}
+.bh{display:flex;gap:16px;align-items:center;margin:0 0 18px}
+.bh .av{flex:none;width:64px;height:64px;border-radius:50%;background:var(--card);box-shadow:var(--sh);overflow:hidden}
+.bh .av svg{width:64px;height:64px}
+.bh small{display:block;color:var(--ora);font-weight:600;font-size:14px}
+.bh h2{font-size:clamp(28px,4vw,40px);line-height:1.08;font-weight:700}
+.bh .tc{color:var(--mut);font-size:14px;margin-top:4px}
+h3{font-size:22px;font-weight:650;margin:34px 0 12px}
+h4{font-size:17px;font-weight:650;margin:22px 0 8px}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:20px 22px;margin:0 0 16px}
+.tldr{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:18px 22px;margin:0 0 18px;border:1px solid var(--line)}
+.tldr ol{margin:0;padding-left:22px}.tldr li{margin:4px 0}
+.tldr .l{font-size:13px;color:var(--mut);font-weight:600;margin:0 0 6px}
+.narr p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.q{font-size:19px;line-height:1.5;padding:4px 0 4px 18px;border-left:3px solid var(--ora);margin:18px 0;color:var(--ink)}
+.q cite{display:block;font-style:normal;font-size:13.5px;color:var(--mut);margin-top:6px}
+/* caixas */
+.box{border-radius:18px;padding:16px 20px;margin:18px 0}
+.box h4{margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:8px}
+.box h4 svg{width:20px;height:20px;flex:none}
+.box ul{margin:0;padding-left:20px}.box li{margin:6px 0}
+.box p:last-child{margin-bottom:0}
+.cur{background:var(--ora-s)}.cur h4{color:var(--ora)}
+.chk{background:var(--ind-s)}.chk h4{color:var(--ind)}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:12px;overflow:hidden;margin:10px 0;background:var(--card)}
+.cmp>div{padding:10px 14px;font-size:15px;line-height:1.5}
+.cmp>div:first-child{border-right:1px solid var(--line)}
+.cmp>div>b:first-child{display:block;font-size:12.5px;color:var(--mut);font-weight:600;margin-bottom:2px}
+@media (max-width:600px){.cmp{grid-template-columns:minmax(0,1fr)}.cmp>div:first-child{border-right:0;border-bottom:1px solid var(--line)}}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;vertical-align:2px}
+.t-c{background:var(--grn-s);color:var(--grn)}.t-v{background:var(--ind-s);color:var(--ind)}.t-n{background:var(--soft);color:var(--mut)}
+.comp{border:1.5px dashed var(--grn);background:var(--grn-s);border-radius:18px;padding:14px 20px;margin:18px 0}
+.comp h4{color:var(--grn);margin:0 0 6px;font-size:16px}
+/* tabela símbolos */
+.sym{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border-radius:18px;box-shadow:var(--sh);overflow:hidden;font-size:15.5px;margin:0 0 18px}
+.sym th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:12px 16px;border-bottom:1px solid var(--line)}
+.sym td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.sym tr:last-child td{border-bottom:0}
+.sym td:first-child{font-weight:600;width:30%}
+@media (max-width:600px){.sym thead{display:none}.sym tr{display:block;padding:10px 16px;border-bottom:1px solid var(--line)}.sym td{display:block;border:0;padding:2px 0;width:auto!important}}
+/* mapa mental */
+.mm{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 170px minmax(0,1fr);gap:18px 46px;align-items:center;background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:26px 22px;margin:0 0 18px}
+.mm>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mm .ctr{grid-column:2;grid-row:1;position:relative;z-index:1;display:grid;place-items:center;text-align:center;aspect-ratio:1;border-radius:50%;background:var(--blue);color:#fff;font-weight:650;font-size:16px;line-height:1.25;padding:16px;box-shadow:0 10px 30px color-mix(in srgb,var(--blue) 35%,transparent)}
+.mm .ctr svg{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.18);margin:0 auto 4px;display:block}
+.mm .col{display:flex;flex-direction:column;gap:14px;position:relative;z-index:1;grid-row:1}
+.mm .col.L{grid-column:1}.mm .col.R{grid-column:3}
+.mm .nd{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:10px 14px 11px;font-size:14px;line-height:1.4}
+.mm .nd h5{margin:0 0 4px;font-size:15px;font-weight:650;display:flex;align-items:center;gap:7px}
+.mm .nd h5 i{width:9px;height:9px;border-radius:50%;flex:none}
+.mm .nd ul{margin:0;padding-left:16px;color:var(--mut)}.mm .nd li{margin:2px 0}
+.mm .nd ul b{color:var(--ink);font-weight:600}
+@media (max-width:760px){
+ .mm{grid-template-columns:minmax(0,1fr);gap:12px;padding:20px 16px}
+ .mm .ctr{grid-column:1;grid-row:auto;aspect-ratio:auto;border-radius:16px;padding:14px;display:flex;gap:12px;justify-content:center}
+ .mm .ctr svg{margin:0}
+ .mm .col{grid-column:1!important;grid-row:auto;padding-left:18px;border-left:2px solid var(--line);margin-left:10px}
+ .mm .nd{position:relative}.mm .nd:before{content:"";position:absolute;left:-20px;top:20px;width:18px;height:2px;background:var(--line)}
+ .mm>svg{display:none}
+}
+/* elenco */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14.5px var(--font);border-radius:999px;padding:0 14px;min-height:38px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:0 0 18px}
+.who{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:14px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 12px;align-items:start}
+.who .av{width:56px;height:56px;border-radius:50%;overflow:hidden;background:var(--soft);grid-row:span 2}
+.who .av svg{width:56px;height:56px}
+.who h5{margin:0;font-size:16px;font-weight:650;line-height:1.25}
+.who h5 small{display:block;font-weight:400;font-size:12.5px;color:var(--mut)}
+.who p{grid-column:1/-1;margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--mut)}
+.who p b{color:var(--ink);font-weight:600}
+.who[hidden]{display:none}
+/* jornada metrô */
+.metro{list-style:none;margin:0 0 18px;padding:6px 0 6px;background:var(--card);border-radius:24px;box-shadow:var(--sh)}
+.metro li{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr);gap:0 6px;padding:12px 20px 12px 8px}
+.metro li:before{content:"";position:absolute;left:43px;top:0;bottom:0;width:6px;background:var(--c,var(--blue))}
+.metro li:first-child:before{top:24px}.metro li:last-child:before{bottom:calc(100% - 24px)}
+.metro .st{position:relative;z-index:1;justify-self:center;width:26px;height:26px;border-radius:50%;background:var(--card);border:5px solid var(--c,var(--blue));margin-top:1px}
+.metro h5{margin:0;font-size:16px;font-weight:650}
+.metro h5 .tag{margin-left:6px}
+.metro p{margin:2px 0 0;font-size:14.5px;color:var(--mut);line-height:1.45}
+.k1{--c:#0071E3}.k2{--c:#5E5CE6}.k3{--c:#1E8E3E}.k4{--c:#C75F00}.k5{--c:#C2185B}.k6{--c:#D70015}.k7{--c:#0A7E8C}
+/* kandas */
+.kandas{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.kd{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:12px 10px;text-align:center}
+.kd i{display:block;width:12px;height:12px;border-radius:50%;margin:0 auto 6px;background:var(--c)}
+.kd b{display:block;font-size:14.5px}.kd span{display:block;font-size:12.5px;color:var(--mut);line-height:1.35;margin-top:2px}
+@media (max-width:760px){.kandas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* fluxo */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:6px 0 18px}
+.flow .st{flex:1 1 140px;background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:12px 14px;font-size:14.5px;line-height:1.4}
+.flow .st b{display:block;font-size:15px;margin-bottom:2px}
+.flow .st span{color:var(--mut)}
+.flow .ar{align-self:center;color:var(--mut);font-size:20px;flex:none}
+@media (max-width:600px){.flow{flex-direction:column}.flow .ar{transform:rotate(90deg);align-self:center}}
+/* vícios × virtudes */
+.duel{display:grid;gap:10px;margin:0 0 18px}
+.duel .row{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:center;background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:12px}
+.duel .side{display:flex;gap:10px;align-items:center;font-size:14.5px;line-height:1.4}
+.duel .side.r{flex-direction:row-reverse;text-align:right}
+.duel .side .av{flex:none;width:48px;height:48px;border-radius:50%;overflow:hidden;background:var(--soft)}
+.duel .side .av svg{width:48px;height:48px}
+.duel .side b{display:block;font-size:15px}
+.duel .side span{color:var(--mut)}
+.duel .vs{text-align:center;font-weight:700;color:var(--mut);font-size:13px}
+@media (max-width:600px){.duel .row{grid-template-columns:minmax(0,1fr)}.duel .side.r{flex-direction:row;text-align:left}.duel .vs{text-align:left;padding:4px 0 4px 58px}}
+/* escada */
+.stairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;gap:8px;margin:6px 0 18px}
+.stairs div{background:var(--blue-s);color:var(--ink);border-radius:14px 14px 4px 4px;padding:12px;font-size:14px;line-height:1.4}
+.stairs div b{display:block;color:var(--blue);font-size:15px}
+.stairs div:nth-child(1){min-height:90px}.stairs div:nth-child(2){min-height:130px}.stairs div:nth-child(3){min-height:170px}.stairs div:nth-child(4){min-height:210px;background:var(--blue);color:#fff}.stairs div:nth-child(4) b{color:#fff}
+@media (max-width:600px){.stairs{grid-template-columns:minmax(0,1fr)}.stairs div{min-height:0!important;border-radius:14px}}
+/* família */
+.fam{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:18px;margin:0 0 18px}
+.fam .gen{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.fam .p{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:13.5px;line-height:1.3;width:96px}
+.fam .p .av{width:52px;height:52px;border-radius:50%;overflow:hidden;background:var(--soft);margin-bottom:4px}
+.fam .p .av svg{width:52px;height:52px}
+.fam .p small{color:var(--mut);font-size:12px}
+.fam .con{height:22px;border-left:2px solid var(--line);width:0;margin:6px auto}
+.fam .pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:4px}
+.fam .pair{border:1.5px solid var(--line);border-radius:16px;padding:10px 6px;display:flex;flex-direction:column;align-items:center}
+.fam .pair>small{color:var(--mut);font-size:12.5px;margin-bottom:6px;text-align:center}
+.fam .pair .gen{gap:4px}
+@media (max-width:600px){.fam .pairs{grid-template-columns:minmax(0,1fr)}}
+/* autoavaliação */
+.quiz details{background:var(--card);border-radius:16px;box-shadow:var(--sh);margin:0 0 10px;padding:0}
+.quiz summary{cursor:pointer;list-style:none;padding:14px 18px;font-weight:600;font-size:16px;display:flex;gap:10px;align-items:flex-start;min-height:44px}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary:before{content:"+";flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue-s);color:var(--blue);font-weight:700}
+.quiz details[open] summary:before{content:"–"}
+.quiz details div{padding:0 18px 16px 52px;color:var(--mut);font-size:15.5px}
+.hook{margin:22px 0 0;padding:22px;border-radius:20px;text-align:center;font-size:clamp(19px,2.4vw,23px);line-height:1.4;font-weight:600;background:linear-gradient(135deg,var(--blue-s),var(--ora-s))}
+/* glossário */
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.gl div{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:12px 14px;font-size:14.5px;line-height:1.45;color:var(--mut)}
+.gl b{display:block;color:var(--ink);font-size:15.5px}
+.src li{margin:6px 0;font-size:15px;overflow-wrap:anywhere}
+.foot{margin-top:40px;color:var(--mut);font-size:13.5px}
+.note{font-size:13.5px;color:var(--mut)}
+/* ===== esquemas interpretativos (v2) ===== */
+:root{--panel:light-dark(#EEF1F5,#16181C);--navy:light-dark(#1F4E8C,#3D74C4);--gold:light-dark(#8A5F0E,#E0B65C);--gold-s:light-dark(#F6EDD8,#2E2512);--red:light-dark(#B3261E,#FF6961);--red-s:light-dark(#FBE7E5,#3A1715);--ls:light-dark(#C6CEDA,#4A4F58);
+--mono:"SF Mono",ui-monospace,Menlo,Consolas,"IBM Plex Mono",monospace}
+figure.esq{margin:22px 0;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px 20px 16px}
+figure.esq>figcaption{margin-top:14px;font-size:14.5px;line-height:1.55;color:var(--mut)}
+.esq .ttl{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+.esq .key{text-align:center;font-weight:650;font-size:15.5px;margin:12px 0 0;color:var(--ink)}
+.esq .mono,.esq .mn{font-family:var(--mono);font-size:12.5px;color:var(--mut);line-height:1.55}
+.bx{background:var(--card);border:1.5px solid var(--ls);border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.35;color:var(--ink);text-align:center;font-weight:600}
+.bx small{display:block;font-weight:400;font-size:12.5px;color:var(--mut);margin-top:2px}
+.bx.nv{background:var(--navy);border-color:var(--navy);color:#fff}.bx.nv small{color:rgba(255,255,255,.85)}
+.bx.gd{background:var(--gold-s);border-color:var(--gold)}
+.bx.gr{background:var(--grn-s);border-color:var(--grn)}
+.bx.rd{background:var(--red-s);border:1.5px dashed var(--red)}
+.bx.ds{border-style:dashed;background:transparent}
+.bx.l{text-align:left}
+/* colunas comparativas */
+.cols{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:14px}
+.cols .c{display:flex;flex-direction:column;gap:8px}
+.cols .c .bx{font-size:14.5px;padding:10px 12px}
+.cols .qq{font-family:var(--mono);font-size:12.5px;color:var(--mut);text-align:center}
+.cols ul{margin:2px 0 0;padding-left:16px;font-family:var(--mono);font-size:12.5px;color:var(--mut);line-height:1.7}
+.cols .ex{font-weight:650;font-size:14px;margin-top:auto;padding-top:6px}
+.cols .ft{border-top:1.5px solid var(--ls);padding-top:8px;font-family:var(--mono);font-size:12.5px;color:var(--mut);text-align:center}
+.cols .ft b{color:var(--ink);font-weight:600}
+.rel{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;font-family:var(--mono);font-size:12.5px;color:var(--mut)}
+.rel i{display:inline-block;width:70px;height:2px;background:var(--mut);position:relative}
+.rel i:after{content:"";position:absolute;right:-2px;top:-4px;border:5px solid transparent;border-left:8px solid var(--mut);border-right:0}
+@media (max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}.cols .c{padding-bottom:12px;border-bottom:1px dashed var(--ls)}.cols .c:last-child{border:0}}
+/* linha do tempo em duas faixas */
+.tl2{display:grid;grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr);column-gap:12px;row-gap:8px;position:relative}
+.tl2:before{content:"";position:absolute;left:50%;top:22px;bottom:0;width:2px;margin-left:-1px;background:var(--ls)}
+.tl2 .hd{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);text-align:center;padding-bottom:6px}
+.tl2 .yr{position:relative;z-index:1;align-self:center;justify-self:center;background:var(--card);border:1.5px solid var(--ls);border-radius:999px;font-family:var(--mono);font-size:11.5px;padding:3px 8px;white-space:nowrap;color:var(--ink)}
+.tl2 .L,.tl2 .R{align-self:center;position:relative}
+.tl2 .L .bx:after,.tl2 .R .bx:before{content:"";position:absolute;top:50%;width:12px;height:2px;background:var(--ls)}
+.tl2 .L .bx:after{right:-13px}.tl2 .R .bx:before{left:-13px}
+.tl2 .bx{position:relative;font-size:13.5px}
+@media (max-width:520px){.tl2{grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr);column-gap:8px}.tl2 .bx{font-size:12.5px;padding:7px 8px}.tl2 .yr{font-size:10.5px;padding:2px 5px}}
+/* grupos que convergem */
+.grps{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:12px}
+.grp{background:var(--card);border:1.5px solid var(--ls);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.grp .bx{text-align:left}
+.grp .mn{margin-top:auto}
+.dn{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:12px;height:30px}
+.dn i{justify-self:center;width:2px;height:100%;background:var(--mut);position:relative}
+.dn i:after{content:"";position:absolute;bottom:-1px;left:-5px;border:6px solid transparent;border-top:8px solid var(--mut);border-bottom:0}
+.band{margin-top:2px}
+@media (max-width:640px){.grps{grid-template-columns:minmax(0,1fr)}.dn{grid-template-columns:minmax(0,1fr)}.dn i:not(:first-child){display:none}}
+/* rede com setas */
+.net{position:relative;display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));gap:var(--gy,46px) var(--gx,40px);align-items:center}
+.net>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+.net>.bx{position:relative;z-index:1}
+.net .sp{visibility:hidden}
+.net text{font-family:var(--mono);font-size:11.5px;fill:var(--mut)}
+.net .lbg{fill:var(--panel)}
+@media (max-width:520px){.net{gap:var(--gy,46px) 14px}.net .bx{font-size:12.5px;padding:7px 6px}.net .bx small{font-size:11px}.net text{font-size:10.5px}}
+/* desenhos */
+.drw{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:18px 26px}
+.drw .pn{display:flex;flex-direction:column;gap:8px}
+.drw .pn+.pn{border-left:1.5px dashed var(--ls);padding-left:24px}
+.drw svg{width:100%;height:auto;display:block;max-height:240px}
+.drw[style*="--n:1"] .pn{max-width:560px;margin:0 auto;width:100%}
+.drw .seq{display:grid;grid-template-columns:repeat(var(--s,3),minmax(0,1fr));gap:6px;text-align:center}
+@media (max-width:640px){.drw{grid-template-columns:minmax(0,1fr)}.drw .pn+.pn{border-left:0;padding-left:0;border-top:1.5px dashed var(--ls);padding-top:16px}}
+.drw svg .k{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.drw svg .m{fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round}
+.drw svg .mf{fill:var(--mut)}
+.drw svg .fb{fill:var(--blue-s);stroke:var(--blue);stroke-width:2}
+.drw svg .fg{fill:var(--grn-s);stroke:var(--grn);stroke-width:2}
+.drw svg .fo{fill:var(--gold-s);stroke:var(--gold);stroke-width:2}
+.drw svg .fr{fill:var(--red-s);stroke:var(--red);stroke-width:2}
+.drw svg .fn{fill:var(--navy)}
+.drw svg .fc{fill:var(--card);stroke:var(--ls);stroke-width:2}
+.drw svg .wv{fill:none;stroke:var(--blue);stroke-width:2;opacity:.7;stroke-linecap:round}
+.drw svg .dsh{stroke-dasharray:5 5}
+.drw svg text{font-family:var(--mono);font-size:12px;fill:var(--mut)}
+/* pinturas */
+figure.pint{margin:22px 0;background:var(--card);border-radius:20px;box-shadow:var(--sh);overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+figure.pint .im{background:var(--panel);display:grid;place-items:center;min-height:220px}
+figure.pint img{display:block;width:100%;height:100%;max-height:420px;object-fit:contain}
+figure.pint .fb2{padding:18px;text-align:center;font-family:var(--mono);font-size:12.5px;color:var(--mut)}
+figure.pint figcaption{padding:18px 20px;font-size:15px;line-height:1.5}
+figure.pint figcaption .ttl{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+figure.pint figcaption b{display:block;font-size:17px;margin-bottom:6px}
+figure.pint .cr{display:block;margin-top:10px;font-size:12.5px;color:var(--mut)}
+figure.pint.duo{grid-template-columns:minmax(0,1fr)}
+figure.pint.duo .ims{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;background:var(--panel)}
+@media (max-width:640px){figure.pint{grid-template-columns:minmax(0,1fr)}figure.pint.duo .ims{grid-template-columns:minmax(0,1fr)}}
+
+@media print{.bar,nav.toc,.prog{display:none}.shell{display:block}.quiz details div{display:block}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<header class="bar">
+ <button class="tocbtn" id="tocbtn" aria-controls="toc" aria-expanded="false">Sumário</button>
+ <b>Ramayana explicado</b><span id="now">Aula de Lúcia Helena Galvão</span>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell">
+<nav class="toc" id="toc" aria-label="Sumário">
+ <h2>Sumário</h2>
+ <ol>
+  <li><a href="#inicio">Começo<small>Como ler · o colar</small></a></li>
+  <li><a href="#mapa-geral">Mapa geral<small>A obra inteira numa tela</small></a></li>
+  <li><a href="#elenco">Elenco<small>Quem é quem</small></a></li>
+  <li><a href="#jornada">A jornada<small>De Ayodhya a Lanka</small></a></li>
+  <li><a href="#b1">1 · Contexto<small>Índia, Trindade, três leituras</small></a></li>
+  <li><a href="#b2">2 · O Dharma<small>e a maldição de Narayana</small></a></li>
+  <li><a href="#b3">3 · Ravana e Rama<small>a brecha e o nascimento</small></a></li>
+  <li><a href="#b4">4 · O exílio<small>a força da humildade</small></a></li>
+  <li><a href="#b5">5 · Rapto e guerra<small>veado de ouro, ponte, Lanka</small></a></li>
+  <li><a href="#b6">6 · O sentido<small>a carta de Ravana, Sita, o fim</small></a></li>
+  <li><a href="#licoes">Em uma página<small>A mensagem e o rei ideal</small></a></li>
+  <li><a href="#glossario">Glossário</a></li>
+  <li><a href="#fontes">Fontes</a></li>
+ </ol>
+</nav>
+<main id="top">
+
+<section class="hero" id="inicio">
+ <p class="kick">Caderno de estudo · Nova Acrópole</p>
+ <h1>Ramayana explicado: Rama, Sita e o sentido do Dharma</h1>
+ <p class="lead">A aula de Lúcia Helena Galvão organizada em seis blocos, com mapas mentais, símbolos, curiosidades e uma checagem do que a aula conta comparado com o poema de Valmiki.</p>
+ <div class="meta">
+  <span class="pill"><b>Vídeo</b> · 1h29 · <a href="https://www.youtube.com/watch?v=VP-otXMpYHE">assistir no YouTube</a></span>
+  <span class="pill"><b>Leitura</b> · cerca de 30 min</span>
+  <span class="pill"><b>Obra</b> · Valmiki · 24 mil versos · 7 cantos</span>
+ </div>
+ <div class="necklace" aria-label="Os seis blocos como contas de um colar">
+  <div class="thread">
+   <a class="bead" href="#b1"><i data-av="narayana"></i>Contexto<em>Bloco 1</em></a>
+   <a class="bead" href="#b2"><i data-av="bhrigu"></i>O Dharma<em>Bloco 2</em></a>
+   <a class="bead" href="#b3"><i data-av="ravana"></i>Ravana e Rama<em>Bloco 3</em></a>
+   <a class="bead" href="#b4"><i data-av="bharata"></i>O exílio<em>Bloco 4</em></a>
+   <a class="bead" href="#b5"><i data-av="hanuman"></i>Rapto e guerra<em>Bloco 5</em></a>
+   <a class="bead" href="#b6"><i data-av="sita"></i>O sentido<em>Bloco 6</em></a>
+  </div>
+  <p>A própria aula usa a imagem do Dharma como o fio que passa por dentro das contas de um colar. Aqui, cada bloco é uma conta.</p>
+ </div>
+ <div class="box chk">
+  <h4><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 10.5l2.6 2.6L14 7.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Como ler as caixas</h4>
+  <ul>
+   <li><b>Na aula × Na obra</b> (índigo): diferenças entre o que a aula conta e o texto de Valmiki. A aula segue em boa parte a releitura em prosa de William Buck (1976), que mistura versões diferentes.</li>
+   <li><b>Curiosidades</b> (laranja): contexto extra que ajuda a fixar.</li>
+   <li><b>Complemento</b> (verde tracejado): trecho que a gravação pula e que eu preenchi pela obra.</li>
+   <li><span class="tag t-v">não verificado</span> marca citações da aula que não encontrei na fonte atribuída.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="blk" id="mapa-geral">
+ <div class="bh"><div class="av" data-av="rama"></div><div><small>Visão do todo</small><h2>Mapa geral da aula</h2></div></div>
+ <div class="mm" data-mm="geral"></div>
+ <h3>Os sete cantos (kandas) da obra</h3>
+ <div class="kandas">
+  <div class="kd" style="--c:#0071E3"><i></i><b>Bala</b><span>Infância, casamento com Sita</span></div>
+  <div class="kd" style="--c:#5E5CE6"><i></i><b>Ayodhya</b><span>A intriga e o exílio</span></div>
+  <div class="kd" style="--c:#1E8E3E"><i></i><b>Aranya</b><span>A floresta e o rapto</span></div>
+  <div class="kd" style="--c:#C75F00"><i></i><b>Kishkindha</b><span>O reino dos macacos</span></div>
+  <div class="kd" style="--c:#C2185B"><i></i><b>Sundara</b><span>"O belo": Hanuman em Lanka</span></div>
+  <div class="kd" style="--c:#D70015"><i></i><b>Yuddha</b><span>A guerra</span></div>
+  <div class="kd" style="--c:#0A7E8C"><i></i><b>Uttara</b><span>O epílogo: exílio de Sita e o fim</span></div>
+ </div>
+ <p class="note">Muitos estudiosos consideram o primeiro (Bala) e o último (Uttara) cantos camadas acrescentadas depois do núcleo da obra. É no Uttara que estão a origem de Ravana, a maldição sobre Vishnu e o exílio de Sita.</p>
+</section>
+
+<section class="blk" id="elenco">
+ <div class="bh"><div class="av" data-av="hanuman"></div><div><small>Quem é quem</small><h2>Elenco</h2><div class="tc">Pronúncia aproximada entre parênteses. "Simboliza" segue a leitura da aula.</div></div></div>
+ <div class="chips" role="group" aria-label="Filtrar elenco">
+  <button class="chip" data-f="todos" aria-pressed="true">Todos</button>
+  <button class="chip" data-f="ceu" aria-pressed="false">Divinos</button>
+  <button class="chip" data-f="ayo" aria-pressed="false">Ayodhya</button>
+  <button class="chip" data-f="ali" aria-pressed="false">Aliados</button>
+  <button class="chip" data-f="lan" aria-pressed="false">Lanka</button>
+  <button class="chip" data-f="sab" aria-pressed="false">Sábios</button>
+ </div>
+ <div class="cast" id="cast"></div>
+ <figure class="pint"><a class="im" href="https://commons.wikimedia.org/wiki/File:Ramapanchayan,_Raja_Ravi_Varma_(Lithograph).jpg"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Ramapanchayan%2C_Raja_Ravi_Varma_%28Lithograph%29.jpg/960px-Ramapanchayan%2C_Raja_Ravi_Varma_%28Lithograph%29.jpg" alt="Ramapanchayan,_Raja_Ravi_Varma_(Lithograph).jpg"></a><figcaption><p class="ttl">Na pintura</p><b>A corte de Rama</b> Rama e Sita no trono, com Lakshmana, Bharata, Shatrughna e Hanuman aos pés: quase todo o elenco "do bem" numa só imagem. É a cena final da história, a coroação.<span class="cr">Raja Ravi Varma, <i>Ramapanchayan</i>, litografia, antes de 1906 · domínio público · Wikimedia Commons</span></figcaption></figure>
+
+</section>
+
+<section class="blk" id="jornada">
+ <div class="bh"><div class="av" data-av="lakshmana"></div><div><small>Geografia da história</small><h2>A jornada, de Ayodhya a Lanka</h2></div></div>
+ <ol class="metro">
+  <li class="k1"><span class="st"></span><div><h5>Ayodhya (Aiôdhia) <span class="tag t-n">Bala</span></h5><p>Capital do reino de Kosala, às margens do rio Sarayu. Nascem os quatro príncipes.</p></div></li>
+  <li class="k1"><span class="st"></span><div><h5>Floresta de Vishvamitra e Mithila <span class="tag t-n">Bala</span></h5><p>Rama e Lakshmana vencem os rakshasas. Em Mithila, Rama quebra o arco de Shiva e se casa com Sita.</p></div></li>
+  <li class="k2"><span class="st"></span><div><h5>Ayodhya → rio Ganges → Chitrakuta <span class="tag t-n">Ayodhya</span></h5><p>Começa o exílio de 14 anos. Guha os recebe. Bharata chega e leva as sandálias.</p></div></li>
+  <li class="k3"><span class="st"></span><div><h5>Floresta de Dandaka · Panchavati <span class="tag t-n">Aranya</span></h5><p>Shurpanakha, o veado de ouro, o rapto de Sita, a morte de Jatayu.</p></div></li>
+  <li class="k4"><span class="st"></span><div><h5>Kishkindha <span class="tag t-n">Kishkindha</span></h5><p>Aliança com Sugriva e Hanuman. Morte de Vali. Busca nas quatro direções.</p></div></li>
+  <li class="k5"><span class="st"></span><div><h5>O salto sobre o oceano <span class="tag t-n">Sundara</span></h5><p>Hanuman encontra Sita no bosque de Ashoka, em Lanka.</p></div></li>
+  <li class="k6"><span class="st"></span><div><h5>Rameswaram → ponte → Lanka <span class="tag t-n">Yuddha</span></h5><p>Nala ergue a ponte. A guerra contra Ravana.</p></div></li>
+  <li class="k7"><span class="st"></span><div><h5>Volta a Ayodhya · ermida de Valmiki · rio Sarayu <span class="tag t-n">Uttara</span></h5><p>Coroação, exílio de Sita, Lava e Kusha, e o retorno de Rama a Narayana.</p></div></li>
+ </ol>
+</section>
+
+<!-- ================= BLOCO 1 ================= -->
+<section class="blk" id="b1">
+ <div class="bh"><div class="av" data-av="narayana"></div><div><small>Bloco 1 · 0:00–11:48</small><h2>Contexto: a Índia, a Trindade e as três leituras</h2></div></div>
+ <div class="tldr"><p class="l">Em três linhas</p><ol>
+  <li>O Ramayana é um poema épico de 24 mil versos, "o espírito da própria Índia", e um dos grandes clássicos da humanidade.</li>
+  <li>Para entendê-lo é preciso saber que, para os indianos, tudo vem do Uno (Narayana), que se desdobra na Trindade e desce à Terra como avatar. Rama é o 7º avatar.</li>
+  <li>Todo livro sagrado se lê por três chaves: a histórica, a mítica (simbólica) e a mística (modelo moral). Rama é o modelo do rei que reina sobre si mesmo.</li>
+ </ol></div>
+ <div class="mm" data-mm="b1"></div>
+ <div class="narr">
+  <h3>O que a aula explica</h3>
+  <p><b>O tamanho da obra.</b> O Ramayana tem cerca de 24 mil versos (os <i>shlokas</i>, a métrica clássica sânscrita), divididos em sete cantos. Parece muito, mas o Mahabharata, o outro grande épico, tem cerca de 100 mil, quatro vezes mais.</p>
+  <p><b>Os períodos da literatura indiana</b>, como a aula os apresenta, e o que acontecia na sociedade ao mesmo tempo:</p>
+ </div>
+ <figure class="esq"><p class="ttl">Linha do tempo da aula</p><div class="tl2"><div class="hd">Textos sagrados</div><div></div><div class="hd">Quem lidera a sociedade</div><div class="L"></div><span class="yr">3000–1500<br>a.C. ?</span><div class="R"><div class="bx gd">Áryas chegam, liderados pelos guerreiros (kshatriyas)</div></div><div class="L"><div class="bx nv">Os quatro Vedas, decorados de cor</div></div><span class="yr">c. 1200 a.C.</span><div class="R"><div class="bx">Indra, deus dos guerreiros, é o 1º deus</div></div><div class="L"><div class="bx">Upanishads e outros textos</div></div><span class="yr">1200–600</span><div class="R"><div class="bx gd">Os brâmanes passam à frente</div></div><div class="L"><div class="bx nv">Mahabharata e Ramayana</div></div><span class="yr">600 a.C.–<br>200 d.C.</span><div class="R"></div><div class="L"><div class="bx">As seis escolas (darshanas)</div></div><span class="yr">depois</span><div class="R"><div class="bx rd">Castas se degradam em classes sociais</div></div></div><p class="key">Escrever vem depois de decorar: a data do texto não é a data da história.</p><figcaption>Duas faixas lado a lado: à esquerda, o que passa a ser escrito; à direita, quem manda. As datas são as da aula; a da chegada dos áryas está marcada com "?" porque é debatida (ver a caixa Na aula × Na obra).</figcaption></figure>
+ <div class="narr">
+  <p><b>Escrever era sinal de decadência.</b> Segundo a tradição citada na aula, os brâmanes decoravam os textos sagrados inteiros. Quando se passa a precisar escrever, "é porque já não se confia tanto nos homens". Por isso as datas de redação não dizem quando as histórias surgiram: elas provavelmente nasceram com a própria Índia.</p>
+  <p><b>Os povos.</b> A aula descreve a chegada dos povos indo-europeus ("áryas") ao subcontinente, onde já existia uma civilização urbana avançada (Harappa, Mohenjo-daro). Os recém-chegados eram liderados pelos guerreiros (kshatriyas) e cultuavam Indra. Só depois os sacerdotes (brâmanes) passaram à frente da sociedade.</p>
+  <p><b>A Trindade (Trimurti) vem do Uno.</b> Brahma cria, Vishnu conserva, Shiva transforma. Mas atrás dos três existe o grande Senhor, Narayana, "de onde tudo veio". A aula insiste: os povos antigos não achavam que o universo nascia da multiplicidade. Primeiro vem o Uno, depois a dualidade, depois a trindade, e só então o múltiplo. De tempos em tempos Narayana desce à Terra como <b>avatar</b>, uma encarnação do divino para conduzir os homens. Rama é a 7ª.</p>
+ </div>
+
+ <figure class="esq"><p class="ttl">Do Uno ao múltiplo</p><div class="bx nv">Narayana · o Uno<small>"de onde tudo veio"</small></div><div class="dn" style="--n:3"><i></i><i></i><i></i></div><div class="grps" style="--n:3"><div class="grp"><p class="ttl" style="margin:0">Brahma</p><div class="bx gd">Cria<small>o início de cada ciclo</small></div><p class="mn">o criador</p></div><div class="grp"><p class="ttl" style="margin:0">Vishnu</p><div class="bx gr">Conserva<small>sustenta a ordem do mundo</small></div><div class="bx ">Avatares: peixe · tartaruga · javali · homem-leão · anão · Parashurama · <b>Rama (7º)</b> · Krishna · …</div><p class="mn">desce quando a ordem ameaça cair</p></div><div class="grp"><p class="ttl" style="margin:0">Shiva</p><div class="bx ">Transforma<small>dissolve para renovar</small></div><p class="mn">o transformador</p></div></div><div class="dn" style="--n:3"><i></i><i></i><i></i></div><div class="bx gd band">Tudo vem do Uno e volta ao Uno · <i>uni-versus</i>: "voltado para o um"</div><p class="key">Primeiro o Uno, depois a Trindade, e só então o múltiplo.</p><figcaption>Em cima, a fonte única. No meio, a Trindade, que são três funções de um mesmo princípio, não três deuses rivais. Embaixo, o caminho de volta. Rama sai da coluna do meio: é a 7ª descida de Vishnu/Narayana.</figcaption></figure>
+ <div class="narr">
+  <h3>As três chaves de leitura</h3>
+ </div>
+
+ <figure class="esq"><p class="ttl">As três chaves de leitura</p><div class="cols" style="--n:3"><div class="c"><div class="bx ">Histórica</div><p class="qq">O que aconteceu?</p><ul><li>reinos e povos reais</li><li>lugares que podem ter existido</li><li>nunca é ficção pura</li></ul><p class="ex">ex.: Ayodhya às margens do Sarayu</p><p class="ft">olha o <b>FATO</b></p></div><div class="c"><div class="bx gd">Mítica</div><p class="qq">O que significa?</p><ul><li>símbolos a interpretar</li><li>a guerra é interior</li><li>cada personagem é uma força</li></ul><p class="ex">ex.: Ravana = os vícios humanos</p><p class="ft">olha o <b>SÍMBOLO</b></p></div><div class="c"><div class="bx gr">Mística</div><p class="qq">Quem devo ser?</p><ul><li>o herói como modelo</li><li>a semente precisa de imagem</li><li>esculpir a si mesmo</li></ul><p class="ex">ex.: Rama, rei de si mesmo</p><p class="ft">olha o <b>MODELO</b></p></div></div><p class="rel"><span>o símbolo traduz o fato</span><i></i><span>o modelo o encarna</span></p><p class="key">O mesmo episódio responde a três perguntas diferentes.</p><figcaption>Três leituras do mesmo texto, cada uma com sua pergunta. A aula usa pouco a primeira e trabalha sobretudo as duas últimas: o que a história significa e que tipo de homem ela propõe.</figcaption></figure>
+ <p class="q">"As sementes de grandeza no homem necessitam de uma imagem para florescer." A grande obra do homem é esculpir a si mesmo, e para isso ele precisa de um modelo.<cite>Frase atribuída a Epicteto na aula <span class="tag t-v">não verificado</span></cite></p>
+ <div class="box cur">
+  <h4><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".2"/><path d="M10 5v6M10 14v1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Curiosidades</h4>
+  <ul>
+   <li><b>Ramayana</b> = <i>Rāma</i> + <i>ayana</i>, "o caminho" ou "a jornada de Rama".</li>
+   <li><b>Universo</b> vem do latim <i>universus</i>, "voltado para o um" (unus + versus). A etimologia da aula está certa no essencial.</li>
+   <li>A tradição chama Valmiki de <i>ādi-kavi</i>, o primeiro poeta, e o Ramayana de <i>ādi-kāvya</i>, o primeiro poema. O primeiro <i>shloka</i> teria nascido da dor de Valmiki ao ver um caçador matar uma ave de um casal (história no bloco 6).</li>
+   <li>A lista mais comum dos dez avatares de Vishnu: Peixe, Tartaruga, Javali, Homem-leão, Anão, Parashurama, <b>Rama</b>, Krishna, Buda (ou Balarama) e Kalki.</li>
+  </ul>
+ </div>
+ <div class="box chk">
+  <h4><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 10.5l2.6 2.6L14 7.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Na aula × Na obra (e na história)</h4>
+  <div class="cmp"><div><b>Na aula</b>Os áryas chegam à Índia em 3000 ou 5000 a.C., já divididos em castas e já crendo na reencarnação. A civilização do Indo é chamada de "dravídica".</div><div><b>No consenso acadêmico atual</b>A hipótese mais aceita é uma migração indo-ariana bem mais tardia, por volta de 2000–1500 a.C., e o tema é politicamente disputado na Índia. Não se sabe que língua falava o povo do Indo, porque a escrita não foi decifrada. A doutrina da reencarnação aparece com clareza só nos Upanishads.</div></div>
+  <div class="cmp"><div><b>Na aula</b>Primeira versão escrita do Ramayana por volta de 500–600 a.C.</div><div><b>Nas fontes</b>As datações do núcleo da obra variam do séc. V ao I a.C., com camadas posteriores (sobretudo o primeiro e o último cantos).</div></div>
+ </div>
+ <div class="quiz">
+  <h3>Autoavaliação</h3>
+  <details><summary>Por que, segundo a tradição citada, escrever um livro sagrado é sinal de decadência?</summary><div>Porque o hábito era decorar os textos (o brâmane sabia o Rig Veda de cor). Quando se precisa escrevê-los, é porque não se confia mais na memória e na integridade dos homens.</div></details>
+  <details><summary>Qual a diferença entre o Vishnu da Trindade e Narayana?</summary><div>O Vishnu da Trimurti é o aspecto que conserva o universo. Narayana é o Uno anterior a tudo, "de onde tudo veio". Rama é avatar de Narayana.</div></details>
+  <details><summary>Quais são as três chaves de leitura e qual delas faz de Rama um "manual de política"?</summary><div>Histórica, mítica (simbólica) e mística (moral). É a mística: Rama é o referencial do rei perfeito.</div></details>
+ </div>
+ <p class="hook">Antes de ser uma história, o Ramayana é uma imagem para o homem esculpir a si mesmo.</p>
+</section>
+
+<!-- ================= BLOCO 2 ================= -->
+<section class="blk" id="b2">
+ <div class="bh"><div class="av" data-av="bhrigu"></div><div><small>Bloco 2 · 11:48–18:08</small><h2>O canto do Dharma e a maldição de Narayana</h2></div></div>
+ <div class="tldr"><p class="l">Em três linhas</p><ol>
+  <li>O Ramayana é um canto ao Dharma: a lei que faz do universo um cosmos, e não um caos, e que pode mais que os próprios deuses.</li>
+  <li>Na guerra contra os asuras, a jovem Kaikeyi salva o príncipe Dasharatha e ganha dois pedidos, que guarda para depois.</li>
+  <li>Narayana mata a esposa de um brâmane que protegia seus hóspedes e é amaldiçoado: nascerá homem e será separado da esposa por uma injustiça.</li>
+ </ol></div>
+ <div class="mm" data-mm="b2"></div>
+
+ <figure class="esq"><div class="drw" style="--n:2"><div class="pn"><p class="ttl" style="margin:0">Colar: o fio sustenta as contas</p><svg viewBox="0 0 300 130"><path class="k" d="M20 30Q150 150 280 30"/><circle class="fb" cx="46" cy="52" r="9"/><circle class="fo" cx="72" cy="68" r="9"/><circle class="fg" cx="98" cy="80" r="9"/><circle class="fb" cx="124" cy="88" r="9"/><circle class="fo" cx="150" cy="90" r="9"/><circle class="fg" cx="176" cy="88" r="9"/><circle class="fb" cx="202" cy="80" r="9"/><circle class="fo" cx="228" cy="68" r="9"/><circle class="fg" cx="254" cy="52" r="9"/><circle class="fn" cx="20" cy="30" r="5"/><circle class="fn" cx="280" cy="30" r="5"/></svg><div class="seq mn" style="--s:3"><span>fio: o Dharma</span><span>contas: deuses, homens, asuras</span><span>pontas: começo e fim do ciclo</span></div></div><div class="pn"><p class="ttl" style="margin:0">Fio rompido: as contas caem</p><svg viewBox="0 0 300 130"><path class="k" d="M20 30Q70 95 118 92"/><path class="k" d="M182 92Q230 95 280 30"/><circle class="fb" cx="50" cy="63" r="9"/><circle class="fo" cx="79" cy="84" r="9"/><circle class="fg" cx="108" cy="92" r="9"/><circle class="fo" cx="192" cy="92" r="9"/><circle class="fg" cx="221" cy="84" r="9"/><circle class="fb" cx="250" cy="63" r="9"/><path class="fr" d="M138 84l6 8-6 8 6 8" fill="none"/><path class="fr" d="M162 84l-6 8 6 8-6 8" fill="none"/><circle class="fb" cx="140" cy="118" r="7"/><circle class="fo" cx="160" cy="124" r="7"/><path class="m" d="M140 102v6M160 106v8"/><circle class="fn" cx="20" cy="30" r="5"/><circle class="fn" cx="280" cy="30" r="5"/></svg><div class="seq mn" style="--s:3"><span>Narayana rompe a hospitalidade</span><span>o fio cobra: a maldição</span><span>até Deus é conta, não fio</span></div></div></div><p class="key">O Dharma é o fio; até Deus é uma conta.</p><figcaption>À esquerda, a imagem da aula: o Dharma atravessa todos os seres como o fio de um colar, e é ele que dá forma ao conjunto. À direita, o que acontece quando alguém rompe o fio, mesmo que seja o senhor do cosmos. Desenho didático.</figcaption></figure>
+ <div class="narr">
+  <h3>A narrativa, explicada</h3>
+  <p><b>Contar pelo fim.</b> A aula avisa que vai contar a história "às avessas", porque o sentido de tudo só aparece no final. A chave é o <b>Dharma</b>: a confiança de que o universo tem ordem e lei. Como um fio que atravessa as contas de um colar, o Dharma passa por dentro de todos os seres e lhes dá direção.</p>
+  <p><b>A guerra contra os asuras da seca.</b> Num tempo mítico, em que homens e deuses conviviam, seres demoníacos (asuras) atacam a Terra com uma seca para provocar fome. Os deuses, em desvantagem, pedem ajuda aos reis humanos. O velho rei de Ayodhya manda o filho, o jovem <b>Dasharatha</b>. Quem conduz o carro de guerra é <b>Kaikeyi</b>, a esposa mais jovem, que "não conhecia o medo". Quando Dasharatha é ferido, ela o tira da batalha e salva sua vida. Ele lhe concede dois pedidos; ela os guarda: "o momento em que você quiser, o que você quiser". <b>Esse ponto é a semente de toda a história.</b></p>
+  <p><b>Narayana entra na guerra.</b> Indra, general dos deuses, recorre a Narayana, que chega enfurecido e dizima os asuras sozinho. Dois fogem para a casa de um brâmane. A esposa dele, compassiva, lhes dá abrigo, usando a lei sagrada da hospitalidade. Narayana exige entrar; ela se põe à porta: "Tu és o senhor do cosmos, mas esta casa é minha". Ele a empurra, a mata sem querer, entra e mata os dois.</p>
+  <p><b>A maldição.</b> Um simples sacerdote, que na aula é Vasishtha, joga seu bastão no chão: "Tu rompeste o Dharma, portanto o Dharma se voltará contra ti. Virás à Terra como homem e, assim como mataste a esposa do brâmane, serás separado da tua esposa querida por uma injustiça". E Narayana, o senhor do universo, <b>se curva humildemente</b> e volta aos céus, sabendo que aquilo era o Dharma.</p>
+ </div>
+
+ <figure class="esq"><p class="ttl">Como nasce a maldição</p><div class="net" style="--c:3;--gy:46px;--gx:40px" data-links="a>e|abrigados;n>e|mata;n>d|rompe;e>b|marido;b>m|pronuncia;d>m|gera;m>r|;m>s|"><svg aria-hidden="true"></svg><div class="bx " data-id="a" style="grid-area:1/1">Asuras fugitivos<small>pedem abrigo</small></div><div class="bx nv" data-id="n" style="grid-area:1/3">Narayana<small>o senhor do cosmos</small></div><div class="bx gd" data-id="e" style="grid-area:2/1">Esposa do brâmane<small>lei da hospitalidade</small></div><div class="bx rd" data-id="d" style="grid-area:2/3">Dharma rompido</div><div class="bx " data-id="b" style="grid-area:3/1">O brâmane<small>na aula, Vasishtha; em Valmiki, Bhrigu</small></div><div class="bx nv" data-id="m" style="grid-area:3/3">A maldição</div><div class="bx gr" data-id="r" style="grid-area:4/1">1 · nascer homem<small>→ Rama (bloco 3)</small></div><div class="bx gr" data-id="s" style="grid-area:4/3">2 · ser separado da esposa<small>→ Sita (bloco 6)</small></div></div><p class="key">A maldição não é vingança: é o Dharma cobrando a conta.</p><figcaption>Em cima, o fato; no meio, quem tem razão e por quê; embaixo, as duas cláusulas da maldição. A coluna da esquerda é o lado humano e a da direita, o lado divino. As setas mostram que a lei passa por cima da hierarquia.</figcaption></figure>
+ <p class="q">"Um homem, um simples homem, ao lado do Dharma, pode contra Narayana."<cite>Lúcia Helena Galvão, na aula</cite></p>
+ <table class="sym"><thead><tr><th>Símbolo</th><th>Interpretação</th></tr></thead><tbody>
+  <tr><td>O fio do colar</td><td>O Dharma: a essência que atravessa todos os seres e dá sentido ao todo.</td></tr>
+  <tr><td>Os dois pedidos guardados</td><td>Ações do passado que "germinam" no futuro: a lei de causa e efeito (karma) a serviço do Dharma.</td></tr>
+  <tr><td>A hospitalidade</td><td>Uma das leis sagradas da Índia: quem a cumpre tem o direito ao seu lado, mesmo contra um deus.</td></tr>
+  <tr><td>Narayana que se curva</td><td>Nem o criador está acima da lei que sustenta o cosmos. É o primeiro exemplo da humildade que Rama vai repetir.</td></tr>
+ </tbody></table>
+ <div class="box cur">
+  <h4><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".2"/><path d="M10 5v6M10 14v1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Curiosidades</h4>
+  <ul>
+   <li><b>Dharma</b> vem da raiz sânscrita <i>dhṛ</i>, "sustentar, segurar". O Dharma é literalmente "o que sustenta".</li>
+   <li>Na obra, a mulher morta é a mãe de <b>Shukra</b>, o mestre dos asuras (associado ao planeta Vênus). Daí ela proteger justamente os asuras.</li>
+   <li>Repare na simetria: o primeiro fato é uma separação injusta (Narayana separa um casal) e o último é outra (Rama é separado de Sita). O bloco 6 fecha esse círculo.</li>
+  </ul>
+ </div>
+ <div class="box chk">
+  <h4><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 10.5l2.6 2.6L14 7.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Na aula × Na obra</h4>
+  <div class="cmp"><div><b>Na aula</b>Quem amaldiçoa é Vasishtha, sacerdote de Ayodhya, logo depois da morte.</div><div><b>Em Valmiki</b>É o sábio <b>Bhrigu</b> (Uttara Kanda, cap. 51). Vishnu decepa a esposa dele com o disco, e Bhrigu o condena a nascer entre os homens e viver separado da esposa por muitos anos. Vishnu aceita "para o bem dos mundos". Não encontrei em Valmiki a versão com Vasishtha.</div></div>
+  <div class="cmp"><div><b>Na aula</b>A história começa por essa maldição e pelos pedidos de Kaikeyi, em ordem cronológica.</div><div><b>Em Valmiki</b>Os dois aparecem como lembranças: os pedidos só são revelados quando Kaikeyi os cobra (Ayodhya Kanda), e a maldição só no último canto. A reordenação é escolha didática da aula.</div></div>
+  <div class="cmp"><div><b>Na aula</b>Dasharatha ainda é príncipe, e os inimigos são "asuras da seca".</div><div><b>Em Valmiki</b>Dasharatha já é rei e luta ao lado de Indra contra o asura Shambara. Ferido, é retirado da batalha por Kaikeyi.</div></div>
+ </div>
+ <div class="quiz">
+  <h3>Autoavaliação</h3>
+  <details><summary>Por que a esposa do brâmane tinha razão contra Narayana?</summary><div>Porque tinha recebido os fugitivos pela lei sagrada da hospitalidade, que lhe dava o direito de protegê-los na própria casa. Ao violá-la, Narayana rompeu o Dharma.</div></details>
+  <details><summary>Quais são os dois termos da maldição?</summary><div>Nascer na Terra como homem e ser separado da esposa querida por uma injustiça.</div></details>
+  <details><summary>Que gesto de Narayana antecipa o comportamento de Rama?</summary><div>Ele se curva humildemente à maldição, reconhecendo-a como Dharma, sem revolta.</div></details>
+ </div>
+ <p class="hook">O Dharma é inexorável e não perdoa, nem a Deus. E é justamente por isso que se pode confiar nele.</p>
+</section>
+
+<!-- ================= BLOCO 3 ================= -->
+<section class="blk" id="b3">
+ <div class="bh"><div class="av" data-av="ravana"></div><div><small>Bloco 3 · 18:08–30:16</small><h2>Ravana, a brecha e o nascimento de Rama</h2></div></div>
+ <div class="tldr"><p class="l">Em três linhas</p><ol>
+  <li>Ravana, um rakshasa de dez cabeças, faz um sacrifício de 10 mil anos e obriga Brahma a torná-lo invencível diante de deuses e demônios. Ele esquece dos homens.</li>
+  <li>Para vencê-lo, Narayana nasce como homem: os quatro filhos do velho rei Dasharatha, com Rama à frente. Lakshmi nasce como Sita.</li>
+  <li>Aos 16 anos, Rama vence os rakshasas na floresta, quebra o arco de Shiva e conquista Sita.</li>
+ </ol></div>
+ <div class="mm" data-mm="b3"></div>
+ <div class="narr">
+  <h3>A narrativa, explicada</h3>
+  <p><b>Um rei sem herdeiros.</b> Milênios depois, Dasharatha é rei de Ayodhya, tem três esposas (<b>Kausalya</b>, <b>Kaikeyi</b> e <b>Sumitra</b>) e nenhum filho. Pede ao sacerdote Vasishtha que invoque os deuses. Como Vasishtha é puro, os deuses "vêm até ele". Mas o céu está em caos.</p>
+  <p><b>O sacrifício de Ravana.</b> Nesse meio-tempo nasceu <b>Ravana</b> (Rávana), um <i>rakshasa</i>: seres que não são necessariamente maus, mas que, quando o são, são terríveis. Dez cabeças, vinte braços, muito ambicioso. Ele percebe que, se fizer sacrifícios de acordo com a lei, poderá dobrar os deuses à sua vontade. Senta-se no alto de uma montanha com os irmãos <b>Vibhishana</b> e <b>Kumbhakarna</b>, e a cada mil anos corta uma das próprias cabeças e a oferece a Brahma. Quando vai cortar a décima, Brahma é obrigado a aparecer: "Para! O que você quer?"</p>
+ </div>
+
+ <figure class="esq"><div class="drw" style="--n:1"><div class="pn"><p class="ttl" style="margin:0">Uma cabeça a cada mil anos</p><svg viewBox="0 0 360 130"><circle class="fc dsh" cx="20" cy="56" r="12" opacity=".55"/><path class="m" d="M14 50l12 12M26 50l-12 12"/><text x="20" y="34" text-anchor="middle" style="font-size:10px">1k</text><circle class="fc dsh" cx="55" cy="56" r="12" opacity=".55"/><path class="m" d="M49 50l12 12M61 50l-12 12"/><text x="55" y="34" text-anchor="middle" style="font-size:10px">2k</text><circle class="fc dsh" cx="90" cy="56" r="12" opacity=".55"/><path class="m" d="M84 50l12 12M96 50l-12 12"/><text x="90" y="34" text-anchor="middle" style="font-size:10px">3k</text><circle class="fc dsh" cx="125" cy="56" r="12" opacity=".55"/><path class="m" d="M119 50l12 12M131 50l-12 12"/><text x="125" y="34" text-anchor="middle" style="font-size:10px">4k</text><circle class="fc dsh" cx="160" cy="56" r="12" opacity=".55"/><path class="m" d="M154 50l12 12M166 50l-12 12"/><text x="160" y="34" text-anchor="middle" style="font-size:10px">5k</text><circle class="fc dsh" cx="195" cy="56" r="12" opacity=".55"/><path class="m" d="M189 50l12 12M201 50l-12 12"/><text x="195" y="34" text-anchor="middle" style="font-size:10px">6k</text><circle class="fc dsh" cx="230" cy="56" r="12" opacity=".55"/><path class="m" d="M224 50l12 12M236 50l-12 12"/><text x="230" y="34" text-anchor="middle" style="font-size:10px">7k</text><circle class="fc dsh" cx="265" cy="56" r="12" opacity=".55"/><path class="m" d="M259 50l12 12M271 50l-12 12"/><text x="265" y="34" text-anchor="middle" style="font-size:10px">8k</text><circle class="fc dsh" cx="300" cy="56" r="12" opacity=".55"/><path class="m" d="M294 50l12 12M306 50l-12 12"/><text x="300" y="34" text-anchor="middle" style="font-size:10px">9k</text><circle class="fo" cx="335" cy="56" r="13"/><circle cx="331" cy="54" r="1.8" class="mf"/><circle cx="339" cy="54" r="1.8" class="mf"/><path class="fo" d="M325 42l3-9 4 5 3-8 3 8 4-5 3 9z"/><path class="m" d="M10 96H350"/><path class="m" d="M20 92v8"/><path class="m" d="M55 92v8"/><path class="m" d="M90 92v8"/><path class="m" d="M125 92v8"/><path class="m" d="M160 92v8"/><path class="m" d="M195 92v8"/><path class="m" d="M230 92v8"/><path class="m" d="M265 92v8"/><path class="m" d="M300 92v8"/><path class="m" d="M335 92v8"/><text x="10" y="120">0</text><text x="350" y="120" text-anchor="end">10 mil anos</text><text x="335" y="16" text-anchor="end">Brahma: "Para!"</text></svg><div class="seq mn" style="--s:3"><span>9 cabeças oferecidas</span><span>a 10ª, na faca</span><span>Brahma é obrigado a vir</span></div></div></div><p class="key">Disciplina não tem lado: a mesma vontade que faria um santo fez Ravana.</p><figcaption>Cada círculo tracejado é uma cabeça já cortada e posta no altar; a régua embaixo mede os 10 mil anos. Na décima, Brahma aparece e manda parar. Desenho didático.</figcaption></figure>
+
+ <figure class="esq"><p class="ttl">Os três irmãos diante de Brahma</p><div class="cols" style="--n:3"><div class="c"><div class="bx rd">Ravana</div><p class="qq">O que pede?</p><ul><li>não morrer por deuses</li><li>nem por demônios</li><li>esquece os homens</li></ul><p class="ex">ex.: conquista céu e Terra</p><p class="ft">olha o <b>PODER</b></p></div><div class="c"><div class="bx gr">Vibhishana</div><p class="qq">O que pede?</p><ul><li>"que meu querer seja Dharma"</li><li>nem uma vírgula fora</li><li>recebe a imortalidade</li></ul><p class="ex">ex.: troca de lado na guerra</p><p class="ft">olha o <b>DHARMA</b></p></div><div class="c"><div class="bx gd">Kumbhakarna</div><p class="qq">O que pode pedir?</p><ul><li>Brahma não o deixa pedir</li><li>dorme quase o ano todo</li><li>acorda só para comer</li></ul><p class="ex">ex.: preguiça e gula</p><p class="ft">olha o <b>APETITE</b></p></div></div><p class="rel"><span>o mesmo sacrifício</span><i></i><span>três destinos</span></p><p class="key">Não importa quanto se sacrifica, importa para quê.</p><figcaption>Três irmãos fizeram o mesmo sacrifício de 10 mil anos. O que muda o destino de cada um é o que pedem: poder, alinhamento ou apenas apetite.</figcaption></figure>
+ <div class="narr">
+  <p><b>Ravana toma o céu e a Terra.</b> Declara guerra aos deuses e vence todos. Seu filho <b>Indrajit</b>, senhor das ilusões, prende o próprio Indra nas "redes da ilusão". Indra vai a Brahma furioso, e Brahma aponta a brecha: <b>"Ele não falou dos homens"</b>. Que Narayana desça como homem.</p>
+</div>
+ <figure class="esq"><p class="ttl">O pedido de Ravana: quem pode matá-lo?</p><div class="grps" style="--n:3"><div class="grp"><p class="ttl" style="margin:0">Grupo 1 · Deuses</p><div class="bx ">Indra<small>rei dos céus</small></div><div class="bx ">Brahma, Shiva e os demais</div><p class="mn">protegido pelo pedido ✓</p></div><div class="grp"><p class="ttl" style="margin:0">Grupo 2 · Demônios</p><div class="bx ">Asuras</div><div class="bx ">Rakshasas, yakshas, nagas</div><p class="mn">protegido pelo pedido ✓</p></div><div class="grp"><p class="ttl" style="margin:0">Grupo 3 · Homens</p><div class="bx rd">Homens: fora do pedido<small>"como palha", pensou Ravana</small></div><p class="mn">a brecha</p></div></div><div class="dn" style="--n:3"><i></i><i></i><i></i></div><div class="bx nv band">A brecha: só um homem pode vencer Ravana → Narayana nasce como Rama</div><p class="key">O que Ravana desprezou é justamente o que o vence.</p><figcaption>Os três grupos de quem poderia matar Ravana. Os dois primeiros estão cobertos pela bênção de Brahma; o terceiro ficou de fora. As setas convergem para a consequência: Deus precisa nascer homem. No bloco 6, Ravana dirá que deixou essa brecha de propósito.</figcaption></figure>
+ <div class="narr">
+  <p><b>Narayana desce.</b> Ele aceita e encarna em quatro filhos, cada um com um de seus atributos (Narayana tem quatro mãos, cada uma com um objeto). Lakshmi, sua esposa, encarnará como Sita. Um ano depois:</p>
+ </div>
+ <div class="fam" aria-label="Família de Dasharatha">
+  <div class="gen"><div class="p"><div class="av" data-av="dasharatha"></div><b>Dasharatha</b><small>rei de Ayodhya</small></div></div>
+  <div class="con"></div>
+  <div class="pairs">
+   <div class="pair"><small>Kausalya, a mais velha</small><div class="gen"><div class="p"><div class="av" data-av="rama"></div><b>Rama</b><small>o primogênito</small></div></div></div>
+   <div class="pair"><small>Sumitra, a do meio: gêmeos</small><div class="gen"><div class="p"><div class="av" data-av="lakshmana"></div><b>Lakshmana</b><small>sombra de Rama</small></div><div class="p"><div class="av" data-av="shatrughna"></div><b>Shatrughna</b><small>sombra de Bharata</small></div></div></div>
+   <div class="pair"><small>Kaikeyi, a mais jovem</small><div class="gen"><div class="p"><div class="av" data-av="bharata"></div><b>Bharata</b><small>o futuro regente</small></div></div></div>
+  </div>
+ </div>
+ <div class="narr">
+  <p><b>O menino que já era rei.</b> Aos 16 anos Rama já é o orgulho de Ayodhya: controle, equilíbrio, paciência, interesse pelo problema de cada pessoa. Chega então o sábio <b>Vishvamitra</b> (Vichvamítra): há milênios os demônios de Ravana sujam de sangue seus altares. Dasharatha, apavorado, empresta os filhos. Rama e Lakshmana vencem os rakshasas da floresta.</p>
+  <p><b>O arco de Shiva.</b> Em agradecimento, Vishvamitra os leva a Mithila, do justo rei <b>Janaka</b>, que realiza um torneio pela mão da filha, <b>Sita</b>. A prova é um arco tão grande que vinha num carro de bois e que ninguém conseguia nem erguer. Rama o enverga com tanta força que o parte. Sita se apaixona, e Rama volta para casa casado.</p>
+ </div>
+
+ <figure class="esq"><div class="drw" style="--n:2"><div class="pn"><p class="ttl" style="margin:0">Arco: personalidade + vontade → alvo</p><svg viewBox="0 0 300 170"><path class="k" style="stroke-width:3.5" d="M70 18Q16 85 70 152"/><path class="m" d="M70 18L112 85L70 152"/><path class="k" d="M112 85H246"/><path class="fn" d="M252 85l-12-7v14z"/><circle class="fo" cx="272" cy="85" r="24"/><circle class="fc" cx="272" cy="85" r="15"/><circle class="fn" cx="272" cy="85" r="6"/></svg><div class="seq mn" style="--s:3"><span>arco: a personalidade</span><span>corda: a vontade</span><span>alvo: a missão</span></div></div><div class="pn"><p class="ttl" style="margin:0">Arco de Shiva: ninguém ergue → Rama parte</p><svg viewBox="0 0 300 170"><rect class="fc" x="18" y="98" width="118" height="28" rx="6"/><circle class="fc" cx="42" cy="134" r="13"/><circle class="fc" cx="112" cy="134" r="13"/><path class="k" style="stroke-width:4" d="M14 98Q77 20 140 98"/><path class="m" d="M150 85h34"/><path class="mf" d="M190 85l-9-6v12z"/><path class="k" style="stroke-width:4" d="M200 140Q206 80 240 58"/><path class="k" style="stroke-width:4" d="M256 58Q290 80 294 140"/><path class="fr" d="M243 46l5 10M252 44l-2 12M260 48l-6 9" fill="none"/></svg><div class="seq mn" style="--s:2"><span>pesa um carro de bois</span><span>Rama enverga e parte</span></div></div></div><p class="key">Todo herói é arqueiro: primeiro dobra a si mesmo, depois atira.</p><figcaption>À esquerda, a leitura simbólica da aula: a vontade dobra a personalidade, e só assim a flecha chega ao alvo. À direita, a prova de Mithila: um arco que precisava de um carro de bois e que Rama enverga até quebrar. O mesmo motivo aparece em Siddhartha e no arco de Ulisses. Desenho didático.</figcaption></figure>
+
+ <figure class="pint duo"><div class="ims"><a class="im" href="https://commons.wikimedia.org/wiki/File:Ravi_Varma-Rama-breaking-bow.jpg"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Ravi_Varma-Rama-breaking-bow.jpg/960px-Ravi_Varma-Rama-breaking-bow.jpg" alt="Ravi_Varma-Rama-breaking-bow.jpg"></a><a class="im" href="https://commons.wikimedia.org/wiki/File:Victory_of_Meghanada_by_RRV.jpg"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Victory_of_Meghanada_by_RRV.jpg/960px-Victory_of_Meghanada_by_RRV.jpg" alt="Victory_of_Meghanada_by_RRV.jpg"></a></div><figcaption><p class="ttl">Na pintura</p><b>O arco quebrado e Indra preso</b> À esquerda, Rama em Mithila diante do arco de Shiva. À direita, Indrajit (Meghanada) vitorioso sobre Indra, o rei dos deuses: a "rede da ilusão" de que fala a aula.<span class="cr">Raja Ravi Varma, <i>Rama quebra o arco</i> · Raja Ravi Varma, <i>A vitória de Meghanada (Indrajit)</i> · domínio público · Wikimedia Commons</span></figcaption></figure>
+ <table class="sym"><thead><tr><th>Símbolo</th><th>Interpretação</th></tr></thead><tbody>
+  <tr><td>Dez cabeças cortadas</td><td>A força de uma vontade que se sacrifica inteira, aqui a serviço do ego. A mesma disciplina que, alinhada ao Dharma, faria um santo.</td></tr>
+  <tr><td>"Esqueceu os homens"</td><td>A brecha que só o humano pode atravessar: nem deus nem demônio, o homem é o campo da batalha.</td></tr>
+  <tr><td>Indrajit prende Indra</td><td>A ilusão aprisiona até o rei dos deuses.</td></tr>
+  <tr><td>Quatro filhos, duplas inseparáveis</td><td>Os atributos de um só Deus repartidos. Lakshmana é a sombra de Rama; Shatrughna, a de Bharata.</td></tr>
+  <tr><td>O arco de Shiva quebrado</td><td>A personalidade dominada pela vontade.</td></tr>
+ </tbody></table>
+ <div class="box cur">
+  <h4><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".2"/><path d="M10 5v6M10 14v1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Curiosidades</h4>
+  <ul>
+   <li><b>Indrajit</b> quer dizer "o vencedor de Indra". O nome de nascimento dele era Meghanada, "trovão".</li>
+   <li>Em Valmiki, Ravana desprezava os humanos a ponto de nem incluí-los no pedido. Brahma também lhe devolve as cabeças sacrificadas.</li>
+   <li>Valmiki diz que Rama tinha "menos de 16 anos" quando Vishvamitra veio buscá-lo, o que bate com a aula.</li>
+   <li>Entre os demônios que Rama enfrenta na floresta de Vishvamitra está <b>Maricha</b>, lançado longe por uma flecha. Ele volta no bloco 5, disfarçado de veado de ouro.</li>
+   <li>Sita foi encontrada por Janaka num sulco aberto pelo arado: por isso é "filha da Terra". O nome <i>Sītā</i> quer dizer justamente "sulco".</li>
+  </ul>
+ </div>
+ <div class="box chk">
+  <h4><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 10.5l2.6 2.6L14 7.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Na aula × Na obra</h4>
+  <div class="cmp"><div><b>Na aula</b>Vasishtha faz as invocações sozinho, na floresta.</div><div><b>Em Valmiki</b>O ritual para obter filhos é conduzido pelo sábio Rishyashringa. Dele surge um ser divino com um doce sagrado que Dasharatha reparte entre as três rainhas.</div></div>
+  <div class="cmp"><div><b>Na aula</b>Kumbhakarna dorme 364 dias e acorda um.</div><div><b>Nas fontes</b>Em Valmiki, a deusa Sarasvati entra em sua língua e o faz pedir sono no lugar do que pretendia. Nas versões populares, ele dorme seis meses e acorda um dia.</div></div>
+  <div class="cmp"><div><b>Na aula</b>Os quatro filhos recebem os quatro atributos de Narayana.</div><div><b>Na tradição</b>Os atributos de Vishnu são concha, disco, maça e lótus. Várias tradições associam Lakshmana à serpente cósmica Shesha, e Bharata e Shatrughna ao disco e à concha.</div></div>
+ </div>
+ <div class="quiz">
+  <h3>Autoavaliação</h3>
+  <details><summary>Qual foi o "descuido" de Ravana e por que ele é decisivo?</summary><div>Pediu invulnerabilidade contra deuses e demônios, mas não contra os homens. Por isso Narayana precisa nascer como homem para vencê-lo.</div></details>
+  <details><summary>O que o pedido de Vibhishana ensina?</summary><div>Que o maior bem é a vontade alinhada ao Dharma, e esse alinhamento é o que merece a imortalidade.</div></details>
+  <details><summary>O que o arco simboliza?</summary><div>A personalidade que se dobra à vontade, para que o homem se projete em direção à sua missão.</div></details>
+ </div>
+ <p class="hook">Ravana pediu poder contra tudo, menos contra o homem. É no homem que a batalha vai acontecer.</p>
+</section>
+
+<!-- ================= BLOCO 4 ================= -->
+<section class="blk" id="b4">
+ <div class="bh"><div class="av" data-av="bharata"></div><div><small>Bloco 4 · 30:16–40:23</small><h2>O exílio e a força da humildade</h2></div></div>
+ <div class="tldr"><p class="l">Em três linhas</p><ol>
+  <li>Na véspera da coroação, a ama Manthara convence Kaikeyi a usar os dois pedidos: Bharata rei, Rama 14 anos exilado na floresta.</li>
+  <li>Rama aceita sereno: cada promessa descumprida derruba um pouco do Dharma. Ele perdoa a madrasta e parte com Sita e Lakshmana.</li>
+  <li>Bharata recusa o trono e governa em nome das sandálias de Rama. A parábola da relva explica por que quem se curva não é arrancado.</li>
+ </ol></div>
+ <div class="mm" data-mm="b4"></div>
+
+ <figure class="esq"><p class="ttl">A corrente de causas</p><div class="net" style="--c:3;--gy:46px;--gx:40px" data-links="p>k|a semente;m>k|envenena;k>d|exige;k>b|põe no trono;d>e|cumpre;b>e|governa pelas sandálias;e>l|o Dharma conduz"><svg aria-hidden="true"></svg><div class="bx gd" data-id="p" style="grid-area:1/1">Dois pedidos guardados<small>bloco 2</small></div><div class="bx " data-id="m" style="grid-area:1/3">Manthara<small>a ama invejosa</small></div><div class="bx nv" data-id="k" style="grid-area:2/2">Kaikeyi cobra</div><div class="bx " data-id="d" style="grid-area:3/1">Dasharatha<small>preso à palavra</small></div><div class="bx " data-id="b" style="grid-area:3/3">Bharata<small>recusa o trono</small></div><div class="bx gr" data-id="e" style="grid-area:4/2">Exílio · 14 anos</div><div class="bx gr" data-id="l" style="grid-area:5/2">Floresta → Lanka → Ravana</div></div><p class="key">A injustiça visível serve a uma ordem invisível.</p><figcaption>Cada caixa é um elo. Os pedidos do bloco 2 e a inveja de Manthara convergem em Kaikeyi; dela saem as duas ordens; o exílio leva Rama exatamente para onde ele precisa estar. Por isso a aula diz que Kaikeyi é "a mão invisível do Dharma".</figcaption></figure>
+ <div class="narr">
+  <h3>A narrativa, explicada</h3>
+  <p><b>A véspera da coroação.</b> Dasharatha, idoso, anuncia que entregará o trono a Rama. Os conselheiros fazem um dos discursos mais bonitos do livro, explicando por que amam Rama. Rama entra em jejum para a cerimônia. Mas "o karma dele não era esse": ele veio para combater Ravana, e precisava haver um agente que o tirasse dali.</p>
+  <p><b>Manthara e Kaikeyi.</b> A velha ama corcunda <b>Manthara</b> (Mantara) envenena Kaikeyi: "Se Rama assumir, a mãe dele vai te fazer escrava". Kaikeyi resiste ("Rama é como um filho para mim"), mas cede. Chora, arranca os cabelos e cobra os dois pedidos: <b>Bharata no trono</b> e <b>Rama 14 anos na floresta</b>, tempo para o povo esquecê-lo.</p>
+  <p><b>A serenidade de Rama.</b> O próprio pai implora: "Me desobedeça, me deponha, fique". Rama responde com o argumento central do livro:</p>
+ </div>
+
+ <figure class="esq"><p class="ttl">Três reações à mesma injustiça</p><div class="cols" style="--n:3"><div class="c"><div class="bx rd">Dasharatha</div><p class="qq">O que sente?</p><ul><li>desespero</li><li>"me desobedeça, fique"</li><li>amaldiçoa Kaikeyi</li></ul><p class="ex">ex.: morre de desgosto</p><p class="ft">olha a <b>DOR</b></p></div><div class="c"><div class="bx gd">Bharata</div><p class="qq">O que faz?</p><ul><li>recusa o trono</li><li>vai buscar Rama</li><li>pede as sandálias</li></ul><p class="ex">ex.: governa em nome do irmão</p><p class="ft">olha o <b>DEVER</b></p></div><div class="c"><div class="bx gr">Rama</div><p class="qq">Como responde?</p><ul><li>cumpre a promessa do pai</li><li>perdoa a madrasta</li><li>parte sereno</li></ul><p class="ex">ex.: "cumpre o teu Dharma"</p><p class="ft">olha o <b>DHARMA</b></p></div></div><p class="rel"><span>a dor quer quebrar a promessa</span><i></i><span>o Dharma a cumpre</span></p><p class="key">Quem vê só a aparência se revolta; quem vê a lei se curva.</p><figcaption>Três reações à mesma injustiça. O pai sente e se desespera; o irmão faz o que é certo dentro do possível; Rama enxerga por trás das aparências e se curva. Embaixo, o conflito do bloco inteiro.</figcaption></figure>
+
+ <figure class="pint"><a class="im" href="https://commons.wikimedia.org/wiki/File:Kaikeyi_vilap.jpg"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Kaikeyi_vilap.jpg/960px-Kaikeyi_vilap.jpg" alt="Kaikeyi_vilap.jpg"></a><figcaption><p class="ttl">Na pintura</p><b>Kaikeyi</b> A rainha que cobra os pedidos, numa estampa da prensa de Ravi Varma. Para a aula, ela não é a vilã: é o agente histórico que tira Rama do palácio e o põe no caminho de Lanka.<span class="cr">Ravi Varma Press, <i>Kaikeyi vilap</i>, c. 1895 · domínio público · Wikimedia Commons</span></figcaption></figure>
+ <p class="q">"Cada vez que uma promessa é descumprida, um pouco do Dharma desmorona. E no dia em que o Dharma desmoronar, as estrelas não terão por que cumprir sua promessa de não se lançar sobre a Terra."<cite>Rama a Dasharatha, na versão da aula</cite></p>
+ <div class="narr">
+  <p><b>O perdão.</b> Dasharatha amaldiçoa Kaikeyi, e na tradição a maldição de um homem justo vira lei. Rama pede que ele a retire: "O olhar dos homens é muito superficial para entender as necessidades do Dharma". Kaikeyi é só "a mão invisível do Dharma". Quando o cocheiro do rei lhe diz que obedecer é coisa de covardes, Rama se curva e parte. Lakshmana e Sita se recusam a ficar.</p>
+  <p><b>As sandálias.</b> Dasharatha morre de desgosto. Bharata volta de viagem, amaldiçoa a mãe e vai à floresta pedir que Rama volte. Rama responde: "Ouve o teu coração, que ali ecoa o Dharma". Bharata pede então as sandálias de Rama, as põe no trono e se curva a elas toda manhã. Na versão da aula, quando tem dúvida, pergunta às sandálias: uma batida é sim, duas é não.</p>
+  <p><b>O guardião que não dorme.</b> Na floresta, Lakshmana jura servir o irmão e, segundo a aula, não dorme durante os 14 anos, velando o sono de Rama e Sita. É nessa vigília que Guha, rei dos caçadores da floresta e amigo de Dasharatha, conta a parábola:</p>
+ </div>
+
+ <figure class="esq"><div class="drw" style="--n:2"><div class="pn"><p class="ttl" style="margin:0">Tronco rígido: arrancado → oceano</p><svg viewBox="0 0 300 170"><path class="wv" d="M0 100q15-6 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0"/><path class="wv" d="M0 118q15-6 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0"/><path class="wv" d="M0 136q15-6 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0"/><path class="wv" d="M0 154q15-6 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0"/><path class="fg" d="M0 92h70v-6H0z"/><path class="k" d="M38 86V44"/><circle class="fg" cx="38" cy="34" r="18"/><path class="k" style="stroke-width:5" d="M120 112L212 100"/><path class="m" d="M120 112l-12-8M120 112l-14 2M120 112l-10 10"/><circle class="fg" cx="222" cy="98" r="11" opacity=".6"/><path class="m" d="M232 70h40"/><path class="mf" d="M278 70l-9-6v12z"/><text x="252" y="60" text-anchor="middle">oceano</text></svg><div class="seq mn" style="--s:2"><span>o tronco resiste à corrente</span><span>é arrancado e levado</span></div></div><div class="pn"><p class="ttl" style="margin:0">Relva: curva-se → fica</p><svg viewBox="0 0 300 175"><path class="wv" d="M0 100q15-6 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0"/><path class="wv" d="M0 118q15-6 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0"/><path class="wv" d="M0 136q15-6 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0"/><path class="wv" d="M0 154q15-6 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0"/><path class="k" style="stroke:var(--grn);stroke-width:3" d="M40 160Q46 128 74 112"/><path class="m dsh" d="M40 160v10"/><path class="k" style="stroke:var(--grn);stroke-width:3" d="M80 160Q86 128 114 112"/><path class="m dsh" d="M80 160v10"/><path class="k" style="stroke:var(--grn);stroke-width:3" d="M120 160Q126 128 154 112"/><path class="m dsh" d="M120 160v10"/><path class="k" style="stroke:var(--grn);stroke-width:3" d="M160 160Q166 128 194 112"/><path class="m dsh" d="M160 160v10"/><path class="k" style="stroke:var(--grn);stroke-width:3" d="M200 160Q206 128 234 112"/><path class="m dsh" d="M200 160v10"/><path class="m" d="M232 70h40"/><path class="mf" d="M278 70l-9-6v12z"/><text x="252" y="60" text-anchor="middle">corrente</text></svg><div class="seq mn" style="--s:2"><span>dobra-se à corrente</span><span>raízes fundas: fica</span></div></div></div><p class="key">O que se curva fica; o que endurece é levado.</p><figcaption>A parábola contada a Lakshmana. À esquerda, o que é rígido e orgulhoso: a correnteza arranca e leva ao oceano. À direita, a relva que se curva à água e ao vento nunca é arrancada. A origem da parábola está no Mahabharata (ver a caixa Na aula × Na obra). Desenho didático.</figcaption></figure>
+ <table class="sym"><thead><tr><th>Símbolo</th><th>Interpretação</th></tr></thead><tbody>
+  <tr><td>Kaikeyi</td><td>Não é vilã: é a "mão invisível do Dharma", o agente histórico que empurra Rama para sua missão.</td></tr>
+  <tr><td>A promessa</td><td>Uma pequena parte do Dharma. Quebrá-la é rachar a ordem do universo.</td></tr>
+  <tr><td>As sandálias no trono</td><td>Governar em nome do que é justo, não em nome próprio. A humildade de Bharata.</td></tr>
+  <tr><td>Lakshmana sem dormir</td><td>Vigilância e lealdade absolutas.</td></tr>
+  <tr><td>A relva que se curva</td><td>A humildade como força: o rígido é arrancado, o flexível permanece.</td></tr>
+  <tr><td>A oferenda antes de entrar na casa</td><td>"Tudo na vida dele é cerimonial." A aula compara ao feng shui: a casa só é habitada depois de abençoada.</td></tr>
+ </tbody></table>
+ <div class="box cur">
+  <h4><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".2"/><path d="M10 5v6M10 14v1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Curiosidades</h4>
+  <ul>
+   <li>O episódio das sandálias, a <i>paduka</i>, é celebrado até hoje. "Governar pelas sandálias" virou na Índia a imagem do regente que não se apropria do poder.</li>
+   <li>Segundo a aula, quando Rama veste roupa de eremita, todo o povo de Ayodhya passa a se vestir como eremita à espera da volta dele.</li>
+   <li>A ideia de <b>Ram Rajya</b>, "o reino de Rama", virou na Índia moderna sinônimo de governo justo. Gandhi usou a expressão.</li>
+  </ul>
+ </div>
+ <div class="box chk">
+  <h4><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 10.5l2.6 2.6L14 7.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Na aula × Na obra</h4>
+  <div class="cmp"><div><b>Na aula</b>Dasharatha morre de desgosto.</div><div><b>Em Valmiki</b>Morre de desgosto, mas lembrando uma maldição antiga: na juventude, caçando, matou por engano um jovem asceta (mais tarde chamado Shravana), e os pais cegos do rapaz o condenaram a morrer de saudade de um filho. O Dharma de novo cobrando.</div></div>
+  <div class="cmp"><div><b>Na aula</b>A parábola da relva é contada por Guha.</div><div><b>Nas fontes</b>A parábola vem do <b>Mahabharata</b> (Shanti Parva): o Oceano pergunta aos Rios por que nunca lhe trazem juncos, e o Ganges responde que as plantas que se curvam ao vento e à água não são arrancadas. Em Valmiki, Guha e Lakshmana velam juntos a primeira noite, mas sem essa parábola.</div></div>
+  <div class="cmp"><div><b>Na aula</b>Lakshmana não dorme por 14 anos. As sandálias batem para responder.</div><div><b>Nas fontes</b>As duas coisas vêm de tradições posteriores, como a lenda de Urmila, a esposa de Lakshmana que dorme por ele. Não estão em Valmiki. Lá, Bharata governa de Nandigrama, vestido de eremita, como representante das sandálias.</div></div>
+  <div class="cmp"><div><b>Na aula</b>Rama pede ao pai que retire a maldição contra Kaikeyi ainda em Ayodhya.</div><div><b>Em Valmiki</b>O pedido aparece no fim da guerra: Dasharatha surge do céu e Rama lhe pede que perdoe Kaikeyi e Bharata. A essência, o perdão de Rama, é a mesma.</div></div>
+ </div>
+ <div class="quiz">
+  <h3>Autoavaliação</h3>
+  <details><summary>Por que Rama se recusa a desobedecer ao pai, mesmo a pedido dele?</summary><div>Porque descumprir a promessa feita a Kaikeyi seria romper o Dharma, e nenhum mérito posterior justificaria esse ato. "Cumpre o teu Dharma, deixa que eu cumpra o meu."</div></details>
+  <details><summary>Por que a aula diz que Kaikeyi é "a mão invisível do Dharma"?</summary><div>Porque, sem o exílio, Rama não chegaria a Lanka para cumprir a missão de vencer Ravana. A injustiça aparente serve a uma ordem maior.</div></details>
+  <details><summary>Qual é a moral da parábola da relva?</summary><div>A humildade de curvar-se ao Dharma é o que dá firmeza. O rígido e o orgulhoso são arrastados pelo rio; quem se curva permanece.</div></details>
+ </div>
+ <p class="hook">A injustiça parece não tocar Rama. Não por indiferença, mas porque ele enxerga além das aparências.</p>
+</section>
+
+<!-- ================= BLOCO 5 ================= -->
+<section class="blk" id="b5">
+ <div class="bh"><div class="av" data-av="hanuman"></div><div><small>Bloco 5 · 40:23–1:02:40</small><h2>O veado de ouro, a ponte e a guerra de Lanka</h2></div></div>
+ <div class="tldr"><p class="l">Em três linhas</p><ol>
+  <li>Ravana usa a ilusão de um veado de ouro para afastar Rama e Lakshmana e rapta Sita. O abutre Jatayu morre tentando impedir.</li>
+  <li>Rama se alia aos macacos Sugriva e Hanuman. Hanuman encontra Sita em Lanka, e o macaco Nala ergue uma ponte de pedras flutuantes sobre o mar.</li>
+  <li>Cada general de Ravana é um vício: a cólera, a preguiça e a gula, a ilusão. Cada um cai diante de uma virtude.</li>
+ </ol></div>
+ <div class="mm" data-mm="b5"></div>
+ <div class="narr">
+  <h3>Parte 1 · O rapto</h3>
+  <p><b>Shurpanakha.</b> No 14º ano, na floresta de Dandaka, a rakshasa <b>Shurpanakha</b> (Churpanákha), irmã de Ravana, se apaixona por Rama. Rejeitada pelos dois irmãos, ataca Sita, e Lakshmana lhe corta as orelhas. Rama vence sozinho o exército que ela chama. Ela corre a Ravana elogiando a beleza de Sita, e Ravana se interessa.</p>
+  <p><b>O veado e o asceta.</b> O demônio <b>Maricha</b> vira uma corça dourada, e Sita pede a Rama que a pegue. Ao morrer, Maricha grita por socorro com a voz de Rama. Lakshmana sabe que é ilusão, mas Sita insiste; ele traça um círculo protetor e vai. Ravana surge como um ancião pedindo água, Sita sai do círculo e é levada no carro voador. O abutre <b>Jatayu</b> luta e é ferido de morte; Sita joga joias pelo caminho como pista.</p>
+ </div>
+ <figure class="esq"><div class="drw" style="--n:2"><div class="pn"><p class="ttl" style="margin:0">O que se vê: um veado de ouro</p><svg viewBox="0 0 300 170"><ellipse cx="140" cy="100" rx="50" ry="24" class="fo"/><path d="M172 90L194 56H206L194 94Z" class="fo"/><ellipse cx="207" cy="52" rx="14" ry="9" class="fo"/><path class="k" d="M110 120v36M126 122v34M156 122v34M172 120v36M204 44l-6-18M206 44l6-16M199 31l-8-4M211 33l8-6M90 96l-10-8"/><path class="fn" d="M60 40l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path class="fn" d="M250 100l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path class="fn" d="M120 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path class="fn" d="M230 140l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg><div class="seq mn" style="--s:2"><span>corpo dourado</span><span>brilho "que não existe no mundo"</span></div></div><div class="pn"><p class="ttl" style="margin:0">O que é: Maricha, o demônio</p><svg viewBox="0 0 300 170"><ellipse cx="140" cy="100" rx="50" ry="24" class="k dsh" fill="none"/><path d="M172 90L194 56H206L194 94Z" class="k dsh" fill="none"/><ellipse cx="207" cy="52" rx="14" ry="9" class="k dsh" fill="none"/><path class="m dsh" d="M110 120v36M126 122v34M156 122v34M172 120v36M204 44l-6-18M206 44l6-16M199 31l-8-4M211 33l8-6M90 96l-10-8"/><circle class="fr" cx="140" cy="96" r="22"/><path class="fr" d="M124 82q-10-16-4-26q6 12 12 16M156 82q10-16 4-26q-6 12-12 16"/><circle cx="132" cy="94" r="3" style="fill:var(--red)"/><circle cx="148" cy="94" r="3" style="fill:var(--red)"/><path class="k" d="M132 106l3 6 3-6M142 106l3 6 3-6"/></svg><div class="seq mn" style="--s:2"><span>contorno: a isca</span><span>dentro: o rakshasa</span></div></div></div><p class="key">O que brilha demais no mundo costuma ser isca.</p><figcaption>O mesmo animal duas vezes: como Sita o vê e como ele é. Lakshmana enxerga a segunda imagem ("não existe um animal assim"); o desejo enxerga a primeira. Desenho didático.</figcaption></figure>
+
+ <figure class="pint duo"><div class="ims"><a class="im" href="https://commons.wikimedia.org/wiki/File:Sita_longs_for_the_golden_deer,_in_a_print_from_the_Ravi_Varma_Press,_c.1910's.jpg"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Sita_longs_for_the_golden_deer%2C_in_a_print_from_the_Ravi_Varma_Press%2C_c.1910%27s.jpg" alt="Sita_longs_for_the_golden_deer,_in_a_print_from_the_Ravi_Varma_Press,_c.1910's.jpg"></a><a class="im" href="https://commons.wikimedia.org/wiki/File:Ravi_Varma-Ravana_Sita_Jathayu.jpg"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Ravi_Varma-Ravana_Sita_Jathayu.jpg/960px-Ravi_Varma-Ravana_Sita_Jathayu.jpg" alt="Ravi_Varma-Ravana_Sita_Jathayu.jpg"></a></div><figcaption><p class="ttl">Na pintura</p><b>O veado e o rapto</b> À esquerda, Sita encantada com o veado de ouro. À direita, Ravana leva Sita no carro voador enquanto Jatayu, o rei dos abutres, tenta detê-lo.<span class="cr">Ravi Varma Press, <i>Sita deseja o veado de ouro</i>, c. 1910 · Raja Ravi Varma, <i>Ravana, Sita e Jatayu</i>, 1895 · domínio público · Wikimedia Commons</span></figcaption></figure>
+
+ <div class="narr">
+  <h3>Parte 2 · Os aliados e a ponte</h3>
+  <p>Jatayu morre nos braços de Rama. Uma anciã indica o caminho: ajudar o rei-macaco <b>Sugriva</b>, de quem o irmão Vali tomou o trono. Rama vence Vali, e Sugriva convoca macacos e ursos (o rei dos ursos é <b>Jambavan</b>) para procurar Sita. <b>Hanuman</b>, filho do Vento, salta até Lanka e a encontra, mas ela não aceita fugir sozinha: há milhares de reféns. Diante de Ravana, que fala da beleza de Sita, Hanuman responde que não vê beleza, vê o Dharma, e o Dharma não está com ele.</p>
+  <p>Na praia, Rama desanima, até perceber que o desânimo fere o Dharma: se há lei, há caminho. O deus do oceano revela que o macaco <b>Nala</b> faz flutuar tudo o que lança na água, e nasce a ponte. Rama vai sempre à frente: o maior risco é sempre o do rei.</p>
+ </div>
+ <figure class="esq"><p class="ttl">Quem leva Rama até Sita</p><div class="net" style="--c:3;--gy:64px;--gx:64px" data-links="j>r|foi Ravana;a>r|procura Sugriva;g>r|aliança;v>r|muda de lado;h>s|encontra;o>n|indica;n>s|ponte;r>h|envia"><svg aria-hidden="true"></svg><div class="bx " data-id="j" style="grid-area:1/1">Jatayu<small>rei dos abutres</small></div><div class="bx " data-id="a" style="grid-area:1/2">Anciã<small>na obra: Kabandha e Shabari</small></div><div class="bx " data-id="g" style="grid-area:1/3">Sugriva<small>rei dos macacos</small></div><div class="bx gd" data-id="v" style="grid-area:2/1">Vibhishana<small>irmão de Ravana</small></div><div class="bx nv" data-id="r" style="grid-area:2/2">Rama</div><div class="bx " data-id="h" style="grid-area:2/3">Hanuman<small>filho do Vento</small></div><div class="bx " data-id="o" style="grid-area:3/1">Deus do oceano</div><div class="bx gr" data-id="n" style="grid-area:3/2">Nala<small>filho do arquiteto</small></div><div class="bx gd" data-id="s" style="grid-area:3/3">Sita em Lanka</div></div><p class="key">Em todas as espécies se encontram seres heroicos.</p><figcaption>Rama no centro e, em volta, cada ser que o aproxima de Sita: um abutre, uma anciã, macacos, o próprio oceano e até um rakshasa. A linha de baixo é o caminho físico até Lanka. Repare que nenhum deles é humano.</figcaption></figure>
+
+ <figure class="esq"><div class="drw" style="--n:1"><div class="pn"><p class="ttl" style="margin:0">Águas = matéria: quem afunda × quem flutua</p><svg viewBox="0 0 360 180"><path class="fg" d="M0 70h34v110H0z"/><path class="fo" d="M326 70h34v110h-34z"/><text x="343" y="60" text-anchor="middle">Lanka</text><path class="wv" d="M34 86q12-6 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0"/><path class="wv" d="M34 104q12-6 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0"/><path class="wv" d="M34 122q12-6 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0"/><path class="wv" d="M34 140q12-6 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0"/><ellipse class="fc" cx="52" cy="78" rx="18" ry="7"/><ellipse class="fc" cx="90" cy="78" rx="18" ry="7"/><ellipse class="fc" cx="128" cy="78" rx="18" ry="7"/><ellipse class="fc" cx="166" cy="78" rx="18" ry="7"/><ellipse class="fc" cx="204" cy="78" rx="18" ry="7"/><ellipse class="fc" cx="242" cy="78" rx="18" ry="7"/><ellipse class="fc" cx="280" cy="78" rx="18" ry="7"/><ellipse class="fc" cx="318" cy="78" rx="18" ry="7"/><path class="m" d="M60 58h230"/><path class="mf" d="M296 58l-9-6v12z"/><text x="175" y="48" text-anchor="middle">o exército atravessa</text><circle class="fr dsh" cx="120" cy="138" r="8"/><path class="m" d="M120 149v10"/><circle class="fr dsh" cx="200" cy="146" r="8"/><path class="m" d="M200 157v10"/><circle class="fr dsh" cx="260" cy="134" r="8"/><path class="m" d="M260 145v10"/></svg><div class="seq mn" style="--s:3"><span>pedras de Nala: flutuam</span><span>água: a matéria</span><span>rakshasas: tragados</span></div></div></div><p class="key">Quem não é tragado pela matéria atravessa, e vence a cólera.</p><figcaption>A ponte lida como símbolo. A água horizontal é o mundo material; as pedras que Nala lança não afundam, e por elas o exército passa. Embaixo, os rakshasas mortos, jogados ao mar, que nem a montanha da vida consegue trazer de volta. Desenho didático.</figcaption></figure>
+
+ <figure class="pint"><a class="im" href="https://commons.wikimedia.org/wiki/File:Rama_conquers_Varuna,_the_sea_god.jpg"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Rama_conquers_Varuna%2C_the_sea_god.jpg/960px-Rama_conquers_Varuna%2C_the_sea_god.jpg" alt="Rama_conquers_Varuna,_the_sea_god.jpg"></a><figcaption><p class="ttl">Na pintura</p><b>Rama e o oceano</b> Rama, de arco em punho, diante de Varuna, o deus do mar, que surge das ondas. É a versão de Valmiki: antes de ceder, Rama ameaça secar o oceano com suas flechas.<span class="cr">Raja Ravi Varma, <i>Rama vence Varuna, o deus do mar</i> · domínio público · Wikimedia Commons</span></figcaption></figure>
+
+ <div class="narr">
+  <h3>Parte 3 · A guerra</h3>
+  <p>Ravana não vai à frente: manda seus generais, e cada um encarna um vício.</p>
+ </div>
+ <div class="duel" aria-label="Os generais de Ravana e quem os vence">
+  <div class="row"><div class="side"><div class="av" data-av="prahasta"></div><div><b>Prahasta · a cólera</b><span>Seu carro é movido por maus pensamentos, ressentimentos e maus humores.</span></div></div><div class="vs">×</div><div class="side r"><div class="av" data-av="nala"></div><div><b>Nala</b><span>Quem caminha sobre as águas não é tragado pela matéria, e a cólera nasce dos desejos materiais.</span></div></div></div>
+  <div class="row"><div class="side"><div class="av" data-av="kumbhakarna"></div><div><b>Kumbhakarna · preguiça e gula</b><span>Acordado à força. Mais sábio que Ravana, avisa: "ninguém luta contra o Dharma".</span></div></div><div class="vs">×</div><div class="side r"><div class="av" data-av="rama"></div><div><b>Rama</b><span>Uma flecha de ponta de prata (lua) e corpo de ervas (terra): a união do céu com a terra.</span></div></div></div>
+  <div class="row"><div class="side"><div class="av" data-av="indrajit"></div><div><b>Indrajit · a ilusão</b><span>Invisível, ataca "por trás dos ventos selvagens do mau pensamento". Abate todo o exército.</span></div></div><div class="vs">×</div><div class="side r"><div class="av" data-av="hanuman"></div><div><b>Hanuman e Jambavan</b><span>Hanuman traz a montanha inteira das ervas da vida e ressuscita o exército.</span></div></div></div>
+ </div>
+ <div class="narr">
+  <p><b>Vibhishana muda de lado</b> e mostra onde Indrajit, invisível, se esconde. Mesmo assim Indrajit abate o exército inteiro. Só Hanuman e Jambavan ficam de pé; Hanuman arranca a montanha das ervas da vida e a traz voando. Todos revivem, menos os rakshasas, que tinham o costume de jogar seus mortos no oceano. E o oceano é a matéria.</p>
+ </div>
+ <figure class="pint"><a class="im" href="https://commons.wikimedia.org/wiki/File:Hanuman_fetches_the_herb-bearing_mountain,_in_a_print_from_the_Ravi_Varma_Press,_1910's.jpg"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Hanuman_fetches_the_herb-bearing_mountain%2C_in_a_print_from_the_Ravi_Varma_Press%2C_1910%27s.jpg/960px-Hanuman_fetches_the_herb-bearing_mountain%2C_in_a_print_from_the_Ravi_Varma_Press%2C_1910%27s.jpg" alt="Hanuman_fetches_the_herb-bearing_mountain,_in_a_print_from_the_Ravi_Varma_Press,_1910's.jpg"></a><figcaption><p class="ttl">Na pintura</p><b>A montanha da vida</b> Hanuman cruza o céu com a montanha inteira na mão, a imagem mais famosa dele. Sem tempo para escolher as ervas, levou tudo: para a aula, é a devoção que não mede esforço.<span class="cr">Ravi Varma Press, <i>Hanuman traz a montanha das ervas</i>, c. 1910 · domínio público · Wikimedia Commons</span></figcaption></figure>
+ <div class="comp">
+  <h4>Complemento: o trecho que a gravação pula (por volta de 1:02:40)</h4>
+  <p>A transcrição salta da montanha da vida para a dança final de Ravana. Na obra, nesse intervalo, Indrajit volta a atacar e prepara um sacrifício no santuário de Nikumbhila que o tornaria invencível. Vibhishana revela o plano, e <b>Lakshmana</b> interrompe o rito e mata Indrajit. Ravana, desesperado com a morte do filho, chega a pensar em matar Sita e é dissuadido. Sem generais e sem filho, só resta a ele ir pessoalmente à batalha.</p>
+ </div>
+ <table class="sym"><thead><tr><th>Símbolo</th><th>Interpretação</th></tr></thead><tbody>
+  <tr><td>O veado de ouro</td><td>A ilusão do desejo: "não existe um animal como aquele no mundo".</td></tr>
+  <tr><td>O asceta falso</td><td>O mal que entra pela gentileza e pela confiança.</td></tr>
+  <tr><td>Hanuman e a beleza</td><td>A estética é algo humano. Pela beleza o homem vê a Deus, e por isso a beleza é sagrada para os indianos. Mas o animal vê só o Dharma.</td></tr>
+  <tr><td>Desânimo diante do mar</td><td>Desanimar é duvidar da lei. Se há lei, há caminho.</td></tr>
+  <tr><td>Águas e ponte</td><td>A água (horizontal) é a matéria. Caminhar sobre ela é não ser tragado pelo materialismo.</td></tr>
+  <tr><td>Montanha da vida</td><td>A devoção que não mede esforço. Hanuman leva o todo, não um pedaço.</td></tr>
+  <tr><td>Rakshasas jogados ao mar</td><td>Quem é tragado pela matéria não renasce.</td></tr>
+ </tbody></table>
+ <p class="q">"Podes esconder-te até do sol, à noite, mas não do teu próprio coração, onde vive o Senhor Narayana."<cite>Do discurso de Indrajit lido na aula</cite></p>
+ <div class="box cur">
+  <h4><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".2"/><path d="M10 5v6M10 14v1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Curiosidades</h4>
+  <ul>
+   <li><b>A ponte de Rama existe? Mais ou menos.</b> A aula cita, com reservas, um e-mail sobre fotos da NASA. Entre a ilha de Pamban (Índia) e a de Mannar (Sri Lanka) há de fato uma cadeia de bancos de calcário e areia de cerca de 48 km, a Ponte de Adão ou Ram Setu. A NASA afirmou que imagens orbitais não dizem nada sobre a origem ou a idade dessas ilhas, e a explicação geológica é natural. A desconfiança da aula com a internet estava certa.</li>
+   <li>O canto de Hanuman em Lanka se chama <b>Sundara Kanda</b>, "o canto belo", e é o mais recitado em devoções.</li>
+   <li>Em Valmiki, Hanuman, capturado em Lanka, tem a cauda incendiada e sai pulando pelos telhados, pondo fogo na cidade. A aula não conta isso.</li>
+   <li>Antes do duelo final, o sábio Agastya ensina a Rama um hino ao Sol, o <i>Aditya Hridayam</i>, recitado até hoje.</li>
+  </ul>
+ </div>
+ <div class="box chk">
+  <h4><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 10.5l2.6 2.6L14 7.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Na aula × Na obra</h4>
+  <div class="cmp"><div><b>Na aula</b>Lakshmana traça um círculo protetor em volta de Sita.</div><div><b>Nas fontes</b>A famosa "linha de Lakshmana" (<i>Lakshmana rekha</i>) <b>não está em Valmiki</b>; aparece em versões posteriores e na tradição popular. Em Valmiki, Sita acusa Lakshmana duramente para obrigá-lo a ir.</div></div>
+  <div class="cmp"><div><b>Na aula</b>Lakshmana corta as duas orelhas de Shurpanakha.</div><div><b>Em Valmiki</b>Corta o nariz e as orelhas.</div></div>
+  <div class="cmp"><div><b>Na aula</b>Uma anciã, com a pira já montada, indica Sugriva.</div><div><b>Em Valmiki</b>São duas figuras. Quem indica Sugriva é <b>Kabandha</b>, um ser amaldiçoado que Rama liberta. A asceta <b>Shabari</b> é quem esperava Rama para então deixar o corpo. A aula fundiu as duas.</div></div>
+  <div class="cmp"><div><b>Na aula</b>Sita não foge com Hanuman por causa dos milhares de reféns.</div><div><b>Em Valmiki</b>As razões são outras: ela não tocaria voluntariamente outro homem, o resgate é uma questão de honra do próprio Rama, e a travessia seria arriscada. A razão dos reféns vem da releitura.</div></div>
+  <div class="cmp"><div><b>Na aula</b>Diante do mar, Rama passa do desânimo à determinação e pede conselho ao oceano.</div><div><b>Em Valmiki</b>Rama ora três dias sem resposta, se enfurece e ameaça secar o mar com suas flechas. Só então o deus do oceano aparece e fala de Nala.</div></div>
+  <div class="cmp"><div><b>Na aula</b>Prahasta é morto por Nala, o construtor da ponte.</div><div><b>Em Valmiki</b>Prahasta é morto por <b>Nila</b>, filho do deus do fogo (Yuddha Kanda, cap. 58). Nala e Nila são macacos diferentes e de nomes parecidos.</div></div>
+  <div class="cmp"><div><b>Na aula</b>O discurso de Indrajit e o alimento de Indra para Sita.</div><div><b>Nas fontes</b>O discurso não está em Valmiki: parece vir da releitura de Buck. O alimento de Indra aparece só em algumas edições e é tido como acréscimo. Já o detalhe dos rakshasas jogados ao mar está na obra.</div></div>
+ </div>
+ <div class="quiz">
+  <h3>Autoavaliação</h3>
+  <details><summary>Por que é justamente Nala quem vence Prahasta, na leitura da aula?</summary><div>Porque Nala não é tragado pelas águas, isto é, pela matéria. A cólera nasce dos desejos materiais, então não tem poder sobre quem está acima deles.</div></details>
+  <details><summary>O que a resposta de Hanuman a Ravana sobre a beleza revela?</summary><div>Que o senso estético é humano, uma via pela qual o homem vê a Deus. O animal não o tem, mas enxerga o Dharma, e Ravana, cego pelo desejo, não.</div></details>
+  <details><summary>Por que os rakshasas mortos não são ressuscitados pela montanha da vida?</summary><div>Porque tinham sido lançados ao oceano. Simbolicamente: quem é tragado pela matéria não volta à vida.</div></details>
+ </div>
+ <p class="hook">Cada Ravana tem seus generais: a cólera, a preguiça, a ilusão. Para cada um existe a virtude que o vence.</p>
+</section>
+
+<!-- ================= BLOCO 6 ================= -->
+<section class="blk" id="b6">
+ <div class="bh"><div class="av" data-av="sita"></div><div><small>Bloco 6 · 1:02:40–1:29:42</small><h2>A carta de Ravana, o retorno de Sita e o fim</h2></div></div>
+ <div class="tldr"><p class="l">Em três linhas</p><ol>
+  <li>Ravana vence até o Tempo ("morro por amor") e, antes de morrer pela mão de Rama, deixa uma carta: os homens são minas preciosas onde habita Narayana, e ele foi o degrau para que despertassem.</li>
+  <li>Rama reina por 11 mil anos, mas, por causa de boatos, separa-se de Sita grávida. Cumpre-se a maldição do bloco 2.</li>
+  <li>Valmiki acolhe Sita e os gêmeos Lava e Kusha, que cantam o Ramayana diante do pai. Sita volta à Terra, e Rama volta a ser Narayana.</li>
+ </ol></div>
+ <div class="mm" data-mm="b6"></div>
+ <div class="narr">
+  <h3>A narrativa, explicada</h3>
+  <p><b>A dança e o Tempo.</b> Ravana faz no terraço uma dança de despedida da vida. Descendo para a batalha, encontra <b>Kala</b>, o deus do Tempo: "Agora te peguei; ninguém lembrará de você". E Ravana: "Estou morrendo por amor a Sita, e o amor está acima do tempo". Kala recua. Para a aula, Ravana se eterniza: <b>enquanto houver um Rama lutando por sua Sita, haverá um Ravana.</b></p>
+  <p><b>O duelo e a carta.</b> Ravana deixa uma carta-testamento com o general Suka. Rama, seguindo a ética da guerra, corta suas cabeças e crava a flecha no coração dele. Mandodari chora, e Suka entrega a carta.</p>
+ </div> <div class="box" style="background:var(--blue-s)">
+  <h4 style="color:var(--blue)">O que diz a carta de Ravana (resumo)</h4>
+  <ul>
+   <li><b>Não foi descuido.</b> Ele não pediu proteção contra os homens de propósito: "Eu não era descuidado em parte alguma".</li>
+   <li><b>Os homens são minas preciosas</b> onde habita o Senhor Narayana.</li>
+   <li><b>Morrer pela mão de Rama</b> era o único modo de ser aceito no próprio Deus. "Ofereci-te minha vida e tu aceitaste."</li>
+   <li><b>Tudo é Narayana:</b> Rama e Sita, Hanuman, Lakshmana, Indrajit e Indra, e o próprio Ravana. "És o poeta, os atores e a peça."</li>
+   <li><b>O esquecimento:</b> nascido como homem, Deus esquece quem é e enfrenta de novo a ignorância humana.</li>
+  </ul>
+ </div>
+
+ <figure class="esq"><div class="drw" style="--n:2"><div class="pn"><p class="ttl" style="margin:0">O homem: uma mina</p><svg viewBox="0 0 300 170"><path class="fc" d="M20 140L40 50L110 20L210 28L280 70L270 150L150 160Z"/><path class="m" d="M40 90Q150 70 272 100M60 125Q160 110 268 128"/><path class="m dsh" d="M110 20Q130 60 150 84"/><path class="fn" d="M150 70l18 16-18 22-18-22z"/><path d="M150 70v38M132 86h36" style="stroke:#fff;stroke-width:1.2;opacity:.6"/></svg><div class="seq mn" style="--s:3"><span>rocha: o esquecimento</span><span>veio: a jornada</span><span>joia: Narayana</span></div></div><div class="pn"><p class="ttl" style="margin:0">Ravana: o degrau</p><svg viewBox="0 0 300 170"><path class="fc" d="M20 150h60v-30h60v-30h60v-30h80v90H20z"/><rect x="80" y="120" width="60" height="30" style="fill:var(--red-s);stroke:var(--red);stroke-width:2"/><text x="110" y="140" text-anchor="middle" style="fill:var(--red);font-weight:700">Ravana</text><circle class="fb" cx="170" cy="68" r="8"/><path class="k" d="M170 76v12M170 88l-7 12M170 88l7 2M170 80l-8 6M170 80l9-6"/><path class="fo" d="M232 44l5-14 7 8 7-12 7 12 7-8 5 14z"/></svg><div class="seq mn" style="--s:3"><span>o obstáculo</span><span>a superação</span><span>o rei</span></div></div></div><p class="key">Sem o obstáculo, a joia continuaria enterrada.</p><figcaption>As duas imagens da carta de Ravana. À esquerda, os homens são minas onde o divino está escondido sob a rocha do esquecimento. À direita, Ravana é o degrau escuro que o homem precisa pisar para chegar à coroa. Desenho didático.</figcaption></figure>
+ <div class="narr">
+  <p><b>O rei sem considerações pessoais.</b> Rama reina por 11 mil anos. Perto do fim, Sita engravida. Os ministros contam que uns poucos dizem que um rei não deveria aceitá-la depois de ela viver na casa de Ravana. Rama sabe que ela é pura, mas o rei é servidor do reino: Lakshmana a deixa às margens do Ganges. É a maldição do bloco 2 se cumprindo. A aula traz três ecos: a lenda celta do "rei Sabugueiro", Abraão e Isaac, e uma frase atribuída a Santo Agostinho, para quem desconfiar da lei e se vingar seriam "um tipo de ateísmo inconsciente". <span class="tag t-v">não verificado</span></p>
+  <p><b>Valmiki, os gêmeos e o fim.</b> O sábio <b>Valmiki</b>, despertado por Narada sob um cupinzeiro, acolhe Sita, onde nascem <b>Lava e Kusha</b>, e lhes ensina os 24 mil versos. Na festa dos 10 mil anos de reinado, os meninos cantam o Ramayana diante de Rama, e Valmiki revela que são seus filhos. Rama manda chamar Sita; ela pede à Mãe Terra que, se for inocente, a leve, e a terra se abre e a recolhe. Lakshmana morre, Kala avisa que é hora de voltar, e Rama entra no rio Sarayu com os seus. Hanuman fica, imortal: quebra o bracelete de ouro que não tem o nome de Rama e abre o peito, onde cada osso diz "Rama".</p>
+ </div>
+ <figure class="esq"><p class="ttl">O poeta, os atores e a peça</p><div class="grps" style="--n:3"><div class="grp"><p class="ttl" style="margin:0">O poeta</p><div class="bx gd">Valmiki<small>escreve o poema</small></div><div class="bx nv">por trás, Narayana<small>"o poeta"</small></div><p class="mn">quem escreve</p></div><div class="grp"><p class="ttl" style="margin:0">Os atores</p><div class="bx ">Rama, Sita, Ravana, Hanuman…<small>heróis e vilões</small></div><div class="bx gr">Lava e Kusha<small>cantam diante do pai</small></div><p class="mn">quem representa</p></div><div class="grp"><p class="ttl" style="margin:0">A peça</p><div class="bx ">O Ramayana<small>24 mil versos</small></div><div class="bx gd">Rama assiste à própria vida</div><p class="mn">o que se representa</p></div></div><div class="dn" style="--n:3"><i></i><i></i><i></i></div><div class="bx nv band">"És o poeta, os atores e a peça": tudo é Narayana, até o vilão</div><p class="key">O vilão também é um papel do mesmo Deus.</p><figcaption>A frase da carta lida em dois níveis. No metafísico, o Uno é autor, elenco e enredo ao mesmo tempo. No literário, a própria história faz isso: Valmiki escreve, os filhos de Rama cantam e Rama, na plateia, ouve a própria vida. É a peça dentro da peça.</figcaption></figure>
+
+ <figure class="pint duo"><div class="ims"><a class="im" href="https://commons.wikimedia.org/wiki/File:Bharata_welcoming_Rama,_Sita,_Lakshmana_and_Hanuman_to_Ayodhya_by_Raja_Ravi_Varma.jpg"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Bharata_welcoming_Rama%2C_Sita%2C_Lakshmana_and_Hanuman_to_Ayodhya_by_Raja_Ravi_Varma.jpg" alt="Bharata_welcoming_Rama,_Sita,_Lakshmana_and_Hanuman_to_Ayodhya_by_Raja_Ravi_Varma.jpg"></a><a class="im" href="https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma,_Sita_taken_by_Goddess_Earth.jpg"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/a/ae/Raja_Ravi_Varma%2C_Sita_taken_by_Goddess_Earth.jpg" alt="Raja_Ravi_Varma,_Sita_taken_by_Goddess_Earth.jpg"></a></div><figcaption><p class="ttl">Na pintura</p><b>A volta e a despedida</b> À esquerda, Bharata recebe Rama, Sita, Lakshmana e Hanuman de volta a Ayodhya. À direita, a deusa Terra surge num trono e recolhe Sita.<span class="cr">Raja Ravi Varma, <i>Bharata recebe Rama em Ayodhya</i> · Raja Ravi Varma, <i>Sita levada pela deusa Terra</i> · domínio público · Wikimedia Commons</span></figcaption></figure>
+
+ <figure class="esq"><p class="ttl">O círculo se fecha</p><div class="tl2"><div class="hd">Narayana → Rama</div><div></div><div class="hd">Lakshmi → Sita</div><div class="L"><div class="bx rd">Narayana separa um casal: mata a esposa de um brâmane</div></div><span class="yr">maldição</span><div class="R"></div><div class="L"><div class="bx">Nasce filho de Dasharatha</div></div><span class="yr">nascimento</span><div class="R"><div class="bx">Nasce da Terra, achada num sulco</div></div><div class="L"><div class="bx">Quebra o arco de Shiva</div></div><span class="yr">16 anos</span><div class="R"><div class="bx">Escolhe Rama</div></div><div class="L"><div class="bx">Aceita 14 anos na floresta</div></div><span class="yr">exílio</span><div class="R"><div class="bx">Recusa ficar e vai junto</div></div><div class="L"><div class="bx">Persegue o veado de ouro</div></div><span class="yr">rapto</span><div class="R"><div class="bx gd">Sai do círculo e é levada a Lanka</div></div><div class="L"><div class="bx nv">Vence Ravana</div></div><span class="yr">guerra</span><div class="R"><div class="bx">Resiste a Ravana</div></div><div class="L"><div class="bx">11 mil anos de reino justo</div></div><span class="yr">reinado</span><div class="R"><div class="bx rd">Grávida, deixada no Ganges</div></div><div class="L"><div class="bx nv">Entra no Sarayu: volta a Narayana</div></div><span class="yr">fim</span><div class="R"><div class="bx gd">Volta para a Terra</div></div></div><p class="key">A história começa e termina com um casal separado por uma injustiça.</p><figcaption>As duas vidas lado a lado. A primeira linha, em vermelho, é a maldição do bloco 2; a penúltima, também em vermelho, é ela se cumprindo. Na última linha, cada um volta à sua origem: ele ao Uno, ela à Terra.</figcaption></figure>
+ <table class="sym"><thead><tr><th>Símbolo</th><th>Interpretação</th></tr></thead><tbody>
+  <tr><td>Ravana vence o Tempo</td><td>O obstáculo é eterno: sempre haverá um Ravana para cada Rama.</td></tr>
+  <tr><td>"Os homens são minas"</td><td>O divino está escondido dentro de cada homem, como joia na rocha.</td></tr>
+  <tr><td>"O poeta, os atores e a peça"</td><td>Tudo é o Uno: heróis e vilões são papéis do mesmo Deus.</td></tr>
+  <tr><td>Sita, filha da Terra</td><td>A alma, que volta à sua origem.</td></tr>
+  <tr><td>O rio Sarayu</td><td>O portal de volta ao Uno.</td></tr>
+  <tr><td>O nome de Rama nos ossos</td><td>Devoção total: o que não carrega o divino não tem valor.</td></tr>
+ </tbody></table>
+ <p class="q">"Quando tudo estiver afundando em torno de vós, dizei apenas: Rama."<cite>Do trecho final lido na aula</cite></p>
+ <div class="box cur">
+  <h4><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".2"/><path d="M10 5v6M10 14v1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Curiosidades</h4>
+  <ul>
+   <li><b>Valmiki</b> vem de <i>valmīka</i>, "cupinzeiro". O nome guarda a imagem do sábio coberto pela terra.</li>
+   <li>A festa de <b>Diwali</b>, a das luzes, celebra no norte da Índia a volta de Rama a Ayodhya: as lamparinas iluminam o caminho de casa.</li>
+   <li>O Ramayana viajou pela Ásia: virou o <i>Ramakien</i> na Tailândia, o <i>Kakawin Ramayana</i> em Java e o teatro de sombras da Indonésia. A aula lembra que houve até uma versão muçulmana, com um sultão no lugar de Rama.</li>
+   <li>"Jaya" é a saudação de vitória dos devotos ("Jai Shri Ram"), que a aula compara ao "ave" romano.</li>
+  </ul>
+ </div>
+ <div class="box chk">
+  <h4><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 10.5l2.6 2.6L14 7.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Na aula × Na obra</h4>
+  <div class="cmp"><div><b>Na aula</b>A carta-testamento de Ravana, o confronto com Kala e o texto "não peçais muito pouco".</div><div><b>Nas fontes</b><b>Não estão em Valmiki.</b> Tudo indica que vêm da releitura em prosa de William Buck (1976; no Brasil, <i>O Ramayana</i>, Cultrix), que, segundo a própria descrição do livro, mistura linhas de versões diferentes. Não consegui conferir no texto de Buck.</div></div>
+  <div class="cmp"><div><b>Na aula</b>Depois da guerra, Rama toma Sita e volta a Ayodhya.</div><div><b>Em Valmiki</b>Há antes a <b>prova do fogo</b> (<i>Agni pariksha</i>): Rama a rejeita em público, Sita entra no fogo, e o deus Agni a devolve dizendo que não há pecado nela. A aula omite esse episódio, um dos mais discutidos da obra.</div></div>
+  <div class="cmp"><div><b>Na aula</b>Ravana morre com uma flecha no coração.</div><div><b>Em Valmiki</b>As cabeças cortadas renascem. Mátali, o cocheiro que Indra envia, lembra Rama da arma de Brahma, e é ela que atinge o peito de Ravana. Vibhishana faz os ritos fúnebres e Rama declara que a inimizade acaba com a morte.</div></div>
+  <div class="cmp"><div><b>Na aula</b>Valmiki, sob o cupinzeiro, é despertado por Narada.</div><div><b>Em Valmiki</b>No 1º canto, é Valmiki quem pergunta a Narada se há algum homem perfeito vivo, e Narada responde: Rama. O cupinzeiro vem de lendas posteriores sobre o nome dele.</div></div>
+  <div class="cmp"><div><b>Na aula</b>Hanuman quebra um bracelete e rasga o peito, onde está escrito "Rama".</div><div><b>Nas fontes</b>Em Valmiki, Hanuman pede para viver enquanto a história de Rama for contada, e isso lhe é concedido. A cena do peito vem da tradição devocional posterior, em geral com um colar de pérolas de Sita e com Rama e Sita vistos no coração dele.</div></div>
+  <div class="cmp"><div><b>Na aula</b>Lakshmana "morre logo depois".</div><div><b>Em Valmiki</b>Kala vem conversar com Rama a sós, sob pena de morte para quem interromper. O sábio Durvasa chega e Lakshmana interrompe para salvar o reino. Rama o bane, e Lakshmana entra no rio Sarayu.</div></div>
+  <div class="cmp"><div><b>Na aula</b>A festa dos 10 mil anos de reinado e a estátua de ouro de Sita.</div><div><b>Em Valmiki</b>É o grande sacrifício do cavalo (<i>Ashvamedha</i>). A estátua de ouro de Sita ocupa o lugar da esposa no rito. O detalhe da estátua confere.</div></div>
+ </div>
+ <div class="quiz">
+  <h3>Autoavaliação</h3>
+  <details><summary>Por que Ravana diz que não foi descuidado?</summary><div>Porque deixou os homens de fora de propósito: queria morrer pela mão de Narayana feito homem, para ser aceito de volta no divino e para servir de degrau ao despertar humano.</div></details>
+  <details><summary>Por que Rama se separa de Sita, mesmo sabendo que ela é pura?</summary><div>Porque o rei é servidor do reino, sem considerações pessoais, e porque assim se cumpre a maldição do bloco 2: ser separado da esposa por uma injustiça. É o fim do ciclo.</div></details>
+  <details><summary>Qual é o sentido filosófico da frase "és o poeta, os atores e a peça"?</summary><div>Que Narayana está em todos: heróis e vilões são papéis do mesmo Uno. Dentro de cada homem habita o divino, que ele esquece ao nascer e reconquista ao vencer seus Ravanas.</div></details>
+ </div>
+ <p class="hook">Ravana é o degrau. Sem ele, o homem nunca descobriria que é rei.</p>
+</section>
+
+<!-- ================= LIÇÕES ================= -->
+<section class="blk" id="licoes">
+ <div class="bh"><div class="av" data-av="rama"></div><div><small>Fechamento</small><h2>A aula em uma página</h2></div></div>
+ <div class="flow">
+  <div class="st"><b>O homem esquece</b><span>"Uma vez mais feito homem, te esqueces de quem és"</span></div><div class="ar">→</div>
+  <div class="st"><b>Enfrenta seus Ravanas</b><span>cólera, preguiça, gula, ilusão, desejo</span></div><div class="ar">→</div>
+  <div class="st"><b>Reconquista Sita</b><span>a própria alma</span></div><div class="ar">→</div>
+  <div class="st"><b>Torna-se rei</b><span>digno, sobre a Terra e sobre si</span></div>
+ </div>
+ <p>A aula termina lembrando que a Nova Acrópole é uma escola de filosofia, não de religião hindu: Rama não é tomado como figura de culto a quem se pede favores, mas como <b>imagem</b>. É a semente de grandeza de Epicteto, no bloco 1, para que cada um dê a batalha contra os seus Ravanas.</p>
+ <h3>Rama como modelo de governante</h3>
+ <div class="cast" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
+  <div class="card" style="margin:0"><b>Cumpre a promessa</b><br><span class="note">Mesmo a injusta, porque cada promessa sustenta o Dharma.</span></div>
+  <div class="card" style="margin:0"><b>Vai à frente</b><br><span class="note">O maior risco e o maior esforço são sempre os do rei.</span></div>
+  <div class="card" style="margin:0"><b>Escuta os governados</b><br><span class="note">"Nenhum rei pode ser surdo aos apelos do povo."</span></div>
+  <div class="card" style="margin:0"><b>Perdoa</b><br><span class="note">Protege Kaikeyi, que o baniu, e honra o inimigo morto.</span></div>
+  <div class="card" style="margin:0"><b>Negocia antes de lutar</b><br><span class="note">Manda Hanuman duas vezes propor a Ravana a devolução.</span></div>
+  <div class="card" style="margin:0"><b>Serve sem interesse pessoal</b><br><span class="note">O rei é servidor do reino, não seu dono.</span></div>
+ </div>
+</section>
+
+<section class="blk" id="glossario">
+ <div class="bh"><div class="av" data-av="valmiki"></div><div><small>Para consulta</small><h2>Glossário</h2></div></div>
+ <div class="gl">
+  <div><b>Dharma</b>A lei que sustenta o cosmos. Também o dever de cada ser dentro dessa ordem.</div>
+  <div><b>Karma</b>Ação e consequência; o que foi semeado germina.</div>
+  <div><b>Avatar</b>"Descida": encarnação do divino na Terra. Rama é o 7º de Vishnu/Narayana.</div>
+  <div><b>Trimurti</b>A Trindade: Brahma (cria), Vishnu (conserva), Shiva (transforma).</div>
+  <div><b>Narayana</b>O Uno, fonte de tudo. Na aula, maior que o Vishnu da Trindade.</div>
+  <div><b>Rakshasa</b>Ser de grande poder mágico que muda de forma; nem sempre mau, terrível quando é.</div>
+  <div><b>Asura</b>Ser em oposição aos deuses (devas).</div>
+  <div><b>Vanara</b>O povo dos macacos (Hanuman, Sugriva, Nala).</div>
+  <div><b>Brâmane / kshatriya</b>Sacerdote / guerreiro, duas das quatro classes (varnas).</div>
+  <div><b>Tapas</b>Ascese, sacrifício que gera poder espiritual, como os 10 mil anos de Ravana.</div>
+  <div><b>Shloka</b>O verso clássico sânscrito usado no Ramayana.</div>
+  <div><b>Kanda</b>Canto, livro: o Ramayana tem sete.</div>
+ </div>
+</section>
+
+<section class="blk" id="fontes">
+ <div class="bh"><div><small>Referências (ABNT NBR 6023)</small><h2>Fontes</h2></div></div>
+ <ol class="src">
+  <li>GALVÃO, Lúcia Helena. <b>Ramayana explicado</b>: a história de Rama e Sita e o sentido do Dharma (versão restaurada). [S. l.]: Nova Acrópole, [2026]. 1 vídeo (89 min). Disponível em: <a href="https://www.youtube.com/watch?v=VP-otXMpYHE">https://www.youtube.com/watch?v=VP-otXMpYHE</a>. Acesso em: 27 nov. 2026.</li>
+  <li>VALMIKI. <b>The Ramayana of Valmiki</b>. Tradução de Hari Prasad Shastri. London: Shanti Sadan, 1952. Uttara-kanda, cap. 51: Vishnu is cursed by Bhrigu. Disponível em: <a href="https://www.wisdomlib.org/hinduism/book/the-ramayana-of-valmiki/d/doc424822.html">https://www.wisdomlib.org/hinduism/book/the-ramayana-of-valmiki/d/doc424822.html</a>. Acesso em: 27 nov. 2026.</li>
+  <li>VALMIKI. <b>The Ramayana of Valmiki</b>. Tradução de Hari Prasad Shastri. London: Shanti Sadan, 1952. Yuddha-kanda, cap. 58: The death of Prahasta. Disponível em: <a href="https://www.wisdomlib.org/hinduism/book/the-ramayana-of-valmiki/d/doc424687.html">https://www.wisdomlib.org/hinduism/book/the-ramayana-of-valmiki/d/doc424687.html</a>. Acesso em: 27 nov. 2026.</li>
+  <li>VALMIKI. <b>Valmiki Ramayana</b>: Yuddha Kanda, sarga 58. [S. l.]: Valmikiramayan.net, [s. d.]. Disponível em: <a href="https://www.valmikiramayan.net/utf8/yuddha/sarga58/yuddha_58_prose.htm">https://www.valmikiramayan.net/utf8/yuddha/sarga58/yuddha_58_prose.htm</a>. Acesso em: 27 nov. 2026.</li>
+  <li>VYASA. <b>The Mahabharata</b>. Tradução de Kisari Mohan Ganguli. Book 12 (Shanti Parva), section CXIII. Disponível em: <a href="https://www.wisdomlib.org/hinduism/book/the-mahabharata-mohan/d/doc826069.html">https://www.wisdomlib.org/hinduism/book/the-mahabharata-mohan/d/doc826069.html</a>. Acesso em: 27 nov. 2026.</li>
+  <li>BUCK, William. <b>O Ramayana</b>: o clássico poema épico indiano recontado em prosa. São Paulo: Cultrix, [s. d.]. Descrição do livro disponível em: <a href="https://www.martinsfontespaulista.com.br/o-ramayana-906072/p">https://www.martinsfontespaulista.com.br/o-ramayana-906072/p</a>. Acesso em: 27 nov. 2026.</li>
+  <li>BUCK, William. <b>Ramayana</b>: King Rama's way. Berkeley: University of California Press, 1976. Registro em: <a href="https://www.librarything.es/work/6315657/262768868">https://www.librarything.es/work/6315657/262768868</a>. Acesso em: 27 nov. 2026.</li>
+  <li>WILLIAM Buck (translator). In: WIKIPEDIA: the free encyclopedia. [S. l.: s. n.], 2026. Disponível em: <a href="https://wikipedia.com/wiki/William_Benson_Buck">https://wikipedia.com/wiki/William_Benson_Buck</a>. Acesso em: 27 nov. 2026.</li>
+  <li>VALMIKI. In: WIKIPEDIA: the free encyclopedia. [S. l.: s. n.], 2026. Disponível em: <a href="https://en.wikipedia.org/wiki/Valmiki">https://en.wikipedia.org/wiki/Valmiki</a>. Acesso em: 27 nov. 2026.</li>
+  <li>LAKSHMANA rekha. In: WIKIPEDIA: the free encyclopedia. [S. l.: s. n.], 2026. Disponível em: <a href="https://en.wikipedia.org/wiki/Lakshmana_rekha">https://en.wikipedia.org/wiki/Lakshmana_rekha</a>. Acesso em: 27 nov. 2026.</li>
+  <li>PRAHASTA. In: WIKIPEDIA: the free encyclopedia. [S. l.: s. n.], 2026. Disponível em: <a href="https://en.wikipedia.org/wiki/Prahasta">https://en.wikipedia.org/wiki/Prahasta</a>. Acesso em: 27 nov. 2026.</li>
+  <li>ADAM'S Bridge. In: WIKIPEDIA: the free encyclopedia. [S. l.: s. n.], 2026. Disponível em: <a href="https://en.wikipedia.com/wiki/Ram_Sethu">https://en.wikipedia.com/wiki/Ram_Sethu</a>. Acesso em: 27 nov. 2026.</li>
+  <li>NASA. <b>Adam's Bridge, India-Sri Lanka</b>. Pasadena: NASA/JPL, [s. d.]. Disponível em: <a href="https://science.nasa.gov/photojournal/adams-bridge-india-sri-lanka/">https://science.nasa.gov/photojournal/adams-bridge-india-sri-lanka/</a>. Acesso em: 27 nov. 2026.</li>
+  <li>NORTHERN VIRGINIA COMMUNITY COLLEGE. <b>Adam's Bridge, Rama's Bridge, or just some coral reefs?</b> Annandale: NOVA, [s. d.]. Disponível em: <a href="https://novaonline.nvcc.edu/eli/evans/HIS111/Notes/RamaBridge.html">https://novaonline.nvcc.edu/eli/evans/HIS111/Notes/RamaBridge.html</a>. Acesso em: 27 nov. 2026.</li>
+  <li>BASU, Anindita. Ramayana. <b>World History Encyclopedia</b>, [s. l.], [s. d.]. Disponível em: <a href="https://www.worldhistory.org/trans/es/1-15104/ramayana/">https://www.worldhistory.org/trans/es/1-15104/ramayana/</a>. Acesso em: 27 nov. 2026.</li>
+  <li>WIKIMEDIA COMMONS. <b>Category: Raja Ravi Varma</b>. [S. l.]: Wikimedia Foundation, 2026. Pinturas e litografias de Raja Ravi Varma e da Ravi Varma Press, em domínio público. Disponível em: <a href="https://commons.wikimedia.org/wiki/Category:Raja_Ravi_Varma">https://commons.wikimedia.org/wiki/Category:Raja_Ravi_Varma</a>. Acesso em: 27 nov. 2026.</li>
+ </ol>
+ <p class="note">Ilustrações dos personagens e esquemas: desenhos originais em SVG feitos para esta página, de caráter didático. Pinturas: Raja Ravi Varma (1848–1906) e Ravi Varma Press, domínio público, via Wikimedia Commons; cada legenda leva ao arquivo de origem. Datas e detalhes do Valmiki seguem as traduções citadas; onde não consegui conferir, o texto diz isso.</p>
+ <p class="foot">Coordenação da arquitetura informacional: <b>Andre Sena</b> (<a href="mailto:andresena1512@gmail.com">andresena1512@gmail.com</a>). Redação e esquemas elaborados com Claude.<br>Caderno de estudo pessoal, sem vínculo com a Nova Acrópole. Versão 2 · 27/11/2026.</p>
+</section>
+</main>
+</div>
+
+<script>
+{
+/* ---------- ilustrações dos personagens (SVG original) ---------- */
+const C={
+ rama:{s:'#4D7FE0',cr:1,a:'bow',bg:'#DCE8FB',cl:'#E2A93B',t:1},
+ narayana:{s:'#3A6FD8',cr:1,halo:1,a:'chakra',bg:'#E4E2FB',cl:'#E2A93B',t:1},
+ sita:{s:'#E8B98E',f:1,a:'lotus',bg:'#FCE3EC',cl:'#D9467A'},
+ lakshmana:{s:'#E3B48A',cr:1,a:'bow',bg:'#E3F3E6',cl:'#3E9E5A'},
+ bharata:{s:'#5A86E0',cr:1,a:'sandal',bg:'#E9E6FB',cl:'#6A5ACD'},
+ shatrughna:{s:'#E0AE85',cr:1,bg:'#E3F5F7',cl:'#1A8A99'},
+ dasharatha:{s:'#E1B087',cr:1,bd:'#EDEDED',bg:'#FFF0DA',cl:'#C75F00'},
+ kaikeyi:{s:'#E6B48C',f:1,cr:1,bg:'#FFF0DA',cl:'#C75F00'},
+ manthara:{s:'#D9A57E',f:1,old:1,bg:'#EFEAE4',cl:'#8A7A6A'},
+ vasishtha:{s:'#DDAA80',bd:'#F2F2F2',tk:1,bg:'#F1F1F4',cl:'#E8873A'},
+ vishvamitra:{s:'#D8A47A',bd:'#BDBDBD',tk:1,bg:'#F1F1F4',cl:'#B5651D'},
+ bhrigu:{s:'#DDAA80',bd:'#FFFFFF',tk:1,bg:'#EEEEFC',cl:'#E8873A'},
+ janaka:{s:'#DFAE84',cr:1,bd:'#9A9A9A',bg:'#FFF0DA',cl:'#2E7D9A'},
+ valmiki:{s:'#D9A47B',bd:'#FAFAFA',tk:1,hill:1,bg:'#F3EBDD',cl:'#E8873A'},
+ ravana:{s:'#9A5440',cr:1,heads:1,bg:'#F6DDD6',cl:'#7A1F1F'},
+ vibhishana:{s:'#8A6450',cr:1,bg:'#E7F6EB',cl:'#3E7A5A'},
+ kumbhakarna:{s:'#6E4C3E',cr:1,sleep:1,bg:'#ECE4F2',cl:'#5A3A6A'},
+ indrajit:{s:'#5E4C72',cr:1,ghost:1,bg:'#E6E3F0',cl:'#3A2E55'},
+ prahasta:{s:'#A24A36',cr:1,angry:1,bg:'#FBE0DA',cl:'#B3261E'},
+ shurpanakha:{s:'#8E5A48',f:1,bg:'#F6DDD6',cl:'#7A1F1F'},
+ mandodari:{s:'#B57A62',f:1,cr:1,bg:'#F6E4DA',cl:'#9A3A5A'},
+ maricha:{deer:1,bg:'#FFF1CC'},
+ hanuman:{mk:'#D9783A',cr:1,a:'mace',bg:'#FFE6D2'},
+ sugriva:{mk:'#C9A24A',cr:1,bg:'#FFF3D6'},
+ vali:{mk:'#A9862F',cr:1,angry:1,bg:'#F4ECD6'},
+ nala:{mk:'#A8754A',a:'stone',bg:'#E9F1F7'},
+ jambavan:{bear:1,bg:'#EFE6DD'},
+ jatayu:{bird:1,bg:'#E8EEF6'},
+ luvkush:{twins:1,bg:'#E3F5F7'},
+ guha:{s:'#8C6246',bg:'#E7F6EB',cl:'#5A7A3A',band:1}
+};
+const eyes=(x1,x2,y,o)=>o.sleep?`<path d="M${x1-3} ${y}q3 2 6 0M${x2-3} ${y}q3 2 6 0" stroke="#1d1d1f" stroke-width="1.6" fill="none" stroke-linecap="round"/>`:
+ `<circle cx="${x1}" cy="${y}" r="1.8" fill="#1d1d1f"/><circle cx="${x2}" cy="${y}" r="1.8" fill="#1d1d1f"/>`+(o.angry?`<path d="M${x1-3} ${y-5}l5 2M${x2+3} ${y-5}l-5 2" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"/>`:'');
+const crown=(cx,y,w=24)=>{const h=w/2;return `<path d="M${cx-h} ${y}l2-9 5 5 5-9 5 9 5-5 2 9z" fill="#E2A93B" stroke="#B9821F" stroke-width=".8" transform="translate(0 0) scale(1)"/><circle cx="${cx}" cy="${y-7}" r="1.6" fill="#D7263D"/>`};
+const attr={
+ bow:'<path d="M48 40q10 10 0 22" stroke="#7A4E1E" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M48 40v22" stroke="#999" stroke-width="1"/>',
+ chakra:'<circle cx="51" cy="51" r="8" fill="#F5C452" stroke="#B9821F" stroke-width="1.2"/><circle cx="51" cy="51" r="2.5" fill="#B9821F"/><path d="M51 43v16M43 51h16M45 45l12 12M57 45L45 57" stroke="#B9821F" stroke-width="1"/>',
+ lotus:'<g transform="translate(51 53)"><path d="M0 4C-9 1-9-7 0-9C9-7 9 1 0 4z" fill="#F48FB1"/><path d="M0 4C-12 3-13-3-8-6M0 4C12 3 13-3 8-6" fill="#F06292"/></g>',
+ mace:'<path d="M44 62L52 46" stroke="#8A5A1E" stroke-width="3" stroke-linecap="round"/><circle cx="53" cy="44" r="6" fill="#E2A93B" stroke="#B9821F"/>',
+ sandal:'<path d="M45 49c0-5 9-5 9 0v9c0 4-9 4-9 0z" fill="#B07A45"/><path d="M46 52h7" stroke="#7A4E1E" stroke-width="1.5"/>',
+ stone:'<path d="M43 56l4-8 8-1 4 7-5 6h-8z" fill="#9AA3AE" stroke="#6E7780"/>'
+};
+function human(o){
+ const s=o.s;let g='';
+ g+=`<path d="M8 66c2-15 11-21 24-21s22 6 24 21z" fill="${o.cl||'#999'}"/>`;
+ if(o.band)g+=`<path d="M12 60l40-10" stroke="#E2A93B" stroke-width="2"/>`;
+ g+=`<rect x="28" y="38" width="8" height="8" fill="${s}"/>`;
+ if(o.f){g+=`<circle cx="32" cy="27" r="16" fill="${o.old?'#9E9E9E':'#2B1D14'}"/>`}
+ g+=`<circle cx="32" cy="28" r="13" fill="${s}"/>`;
+ if(o.f){g+=`<path d="M19 27c0-10 6-14 13-14s13 4 13 14c-3-6-8-9-13-9s-10 3-13 9z" fill="${o.old?'#9E9E9E':'#2B1D14'}"/>`;
+  if(!o.cr)g+=`<circle cx="32" cy="11" r="6" fill="${o.old?'#9E9E9E':'#2B1D14'}"/>`;
+  g+=`<circle cx="32" cy="22" r="1.4" fill="#D7263D"/>`}
+ else if(o.tk){g+=`<path d="M20 25c1-8 6-12 12-12s11 4 12 12c-4-3-8-5-12-5s-8 2-12 5z" fill="${o.bd}"/><ellipse cx="32" cy="11" rx="5" ry="5" fill="${o.bd}"/>`}
+ else if(!o.cr){g+=`<path d="M19 26c0-9 6-13 13-13s13 4 13 13c-3-5-8-7-13-7s-10 2-13 7z" fill="#2B1D14"/>`}
+ if(o.bd)g+=`<path d="M20 30c1 14 7 19 12 19s11-5 12-19c-3 4-7 6-12 6s-9-2-12-6z" fill="${o.bd}"/>`;
+ g+=eyes(27,37,28,o);
+ if(!o.bd)g+=o.angry?`<path d="M28 36q4-2 8 0" stroke="#5a2a1a" stroke-width="1.4" fill="none" stroke-linecap="round"/>`:`<path d="M28 34q4 3 8 0" stroke="#5a2a1a" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+ if(o.t)g+=`<path d="M30 17v5M34 17v5" stroke="#fff" stroke-width="1.2"/><path d="M32 17v6" stroke="#D7263D" stroke-width="1.2"/>`;
+ if(o.cr)g+=crown(32,18);
+ if(o.sleep)g+=`<text x="46" y="16" font-size="10" font-weight="700" fill="#5A3A6A">z</text><text x="52" y="10" font-size="8" font-weight="700" fill="#5A3A6A">z</text>`;
+ return g;
+}
+function svgAv(k){
+ const o=C[k]||C.rama;let g=`<circle cx="32" cy="32" r="32" fill="${o.bg}"/>`;
+ if(o.halo)g+=`<circle cx="32" cy="27" r="21" fill="none" stroke="#E2A93B" stroke-width="2.2" opacity=".8"/>`;
+ if(o.heads){for(let i=0;i<9;i++){const a=Math.PI*(1.06+i*0.11),x=32+20*Math.cos(a),y=28+16*Math.sin(a);
+  if(i===4)continue;g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.6" fill="${o.s}" stroke="${o.bg}" stroke-width="1"/><circle cx="${(x-1.8).toFixed(1)}" cy="${y.toFixed(1)}" r=".8" fill="#1d1d1f"/><circle cx="${(x+1.8).toFixed(1)}" cy="${y.toFixed(1)}" r=".8" fill="#1d1d1f"/>`}}
+ if(o.mk){const f=o.mk;
+  g+=`<path d="M8 66c2-15 11-21 24-21s22 6 24 21z" fill="${f}"/><circle cx="18" cy="28" r="6" fill="${f}"/><circle cx="46" cy="28" r="6" fill="${f}"/><circle cx="18" cy="28" r="3" fill="#F2C9A0"/><circle cx="46" cy="28" r="3" fill="#F2C9A0"/><circle cx="32" cy="28" r="14" fill="${f}"/><path d="M22 30c0-6 4-8 10-8s10 2 10 8c0 7-5 11-10 11s-10-4-10-11z" fill="#F2C9A0"/>`+eyes(27,37,28,o)+`<ellipse cx="32" cy="34" rx="2.4" ry="1.4" fill="#5a2a1a"/><path d="M28 37q4 2 8 0" stroke="#5a2a1a" stroke-width="1.3" fill="none"/>`;
+  if(o.cr)g+=crown(32,17);}
+ else if(o.bear){g+=`<path d="M8 66c2-15 11-21 24-21s22 6 24 21z" fill="#4E3426"/><circle cx="20" cy="17" r="6" fill="#4E3426"/><circle cx="44" cy="17" r="6" fill="#4E3426"/><circle cx="32" cy="29" r="15" fill="#5C3D2E"/><ellipse cx="32" cy="34" rx="8" ry="6" fill="#C8A27E"/><ellipse cx="32" cy="31.5" rx="3" ry="2" fill="#1d1d1f"/>`+eyes(26,38,25,o)+`<path d="M18 48h28" stroke="#E2A93B" stroke-width="2"/>`}
+ else if(o.bird){g+=`<path d="M6 60c6-14 14-18 26-18s20 4 26 18c-8-4-14-5-26-5s-18 1-26 5z" fill="#6B7C93"/><circle cx="32" cy="28" r="13" fill="#EDEFF3"/><path d="M32 30l14 4-14 4z" fill="#E2A93B"/><circle cx="29" cy="26" r="2" fill="#1d1d1f"/><path d="M22 18c4-4 16-4 20 0" stroke="#C0392B" stroke-width="3" fill="none" stroke-linecap="round"/>`}
+ else if(o.deer){g+=`<path d="M22 14l-4-8M22 14l-7-3M42 14l4-8M42 14l7-3" stroke="#B9821F" stroke-width="2" stroke-linecap="round"/><ellipse cx="32" cy="30" rx="11" ry="14" fill="#E7B43E"/><ellipse cx="20" cy="22" rx="6" ry="3" fill="#E7B43E" transform="rotate(-25 20 22)"/><ellipse cx="44" cy="22" rx="6" ry="3" fill="#E7B43E" transform="rotate(25 44 22)"/><circle cx="27" cy="27" r="1.8" fill="#1d1d1f"/><circle cx="37" cy="27" r="1.8" fill="#1d1d1f"/><ellipse cx="32" cy="40" rx="3" ry="2" fill="#5a2a1a"/><circle cx="25" cy="34" r="1.2" fill="#FFF3B0"/><circle cx="39" cy="35" r="1.2" fill="#FFF3B0"/><circle cx="32" cy="20" r="1.2" fill="#FFF3B0"/><path d="M14 62c4-10 10-14 18-14s14 4 18 14z" fill="#E7B43E"/>`}
+ else if(o.twins){[[22,'#E3B48A'],[42,'#D9A57E']].forEach(([x,s])=>{g+=`<path d="M${x-12} 66c1-11 6-15 12-15s11 4 12 15z" fill="#1A8A99"/><circle cx="${x}" cy="33" r="9.5" fill="${s}"/><path d="M${x-9} 31c0-6 4-9 9-9s9 3 9 9c-2-3-5-5-9-5s-7 2-9 5z" fill="#2B1D14"/><circle cx="${x-3}" cy="33" r="1.4" fill="#1d1d1f"/><circle cx="${x+3}" cy="33" r="1.4" fill="#1d1d1f"/><path d="M${x-3} 38q3 2 6 0" stroke="#5a2a1a" stroke-width="1.2" fill="none"/>`})}
+ else g+=human(o);
+ if(o.hill)g+=`<path d="M0 64c2-12 6-16 10-16s6 3 8 8c2-2 4-1 5 1l2 7z" fill="#B88A5A" opacity=".9"/><circle cx="8" cy="56" r="1" fill="#7A5530"/><circle cx="13" cy="59" r="1" fill="#7A5530"/>`;
+ if(o.a)g+=attr[o.a];
+ return `<svg viewBox="0 0 64 64" role="img" aria-hidden="true"${o.ghost?' style="opacity:.62"':''}><defs><clipPath id="cp"><circle cx="32" cy="32" r="32"/></clipPath></defs><g clip-path="url(#cp)">${g}</g>${o.ghost?'<circle cx="32" cy="32" r="30" fill="none" stroke="#5E4C72" stroke-width="2" stroke-dasharray="4 4"/>':''}</svg>`;
+}
+document.querySelectorAll('[data-av]').forEach(e=>e.innerHTML=svgAv(e.dataset.av));
+
+/* ---------- elenco ---------- */
+const CAST=[
+ ['narayana','Narayana / Vishnu','Naráiana','ceu','O Uno, de quem tudo vem; desce como avatar.','a fonte divina em todos'],
+ ['rama','Rama','Ráma','ayo','Primogênito de Dasharatha, 7º avatar.','o rei perfeito, senhor de si'],
+ ['sita','Sita','Sítá','ayo','Filha de Janaka e da Terra; encarnação de Lakshmi.','a alma humana a reconquistar'],
+ ['lakshmana','Lakshmana','Lákchmana','ayo','Irmão gêmeo de Shatrughna, sombra de Rama.','vigilância e lealdade'],
+ ['bharata','Bharata','Bhárata','ayo','Filho de Kaikeyi; governa pelas sandálias.','humildade no poder'],
+ ['shatrughna','Shatrughna','Chatrúgna','ayo','Gêmeo de Lakshmana, sombra de Bharata.','o servidor fiel'],
+ ['dasharatha','Dasharatha','Dacháratha','ayo','Rei de Ayodhya, pai dos quatro príncipes.','a palavra empenhada'],
+ ['kaikeyi','Kaikeyi','Kaikêi','ayo','Esposa mais jovem; cobra os dois pedidos.','a mão invisível do Dharma'],
+ ['manthara','Manthara','Mantára','ayo','A ama corcunda que semeia a inveja.','a intriga'],
+ ['vasishtha','Vasishtha','Vasíchta','sab','Sacerdote de Ayodhya.','o homem puro ao lado do Dharma'],
+ ['bhrigu','Bhrigu','Bhrígu','sab','Sábio que, em Valmiki, amaldiçoa Vishnu.','a lei que cobra até Deus'],
+ ['vishvamitra','Vishvamitra','Vichvamítra','sab','Sábio que leva os meninos à floresta e a Mithila.','o mestre que testa'],
+ ['janaka','Janaka','Djánaka','sab','Rei-sábio de Mithila, pai de Sita.','a justiça'],
+ ['valmiki','Valmiki','Valmíki','sab','O poeta; acolhe Sita e educa os gêmeos.','o primeiro poeta'],
+ ['luvkush','Lava e Kusha','Láva · Kúcha','ayo','Filhos gêmeos de Rama e Sita.','a memória que se canta'],
+ ['ravana','Ravana','Rávana','lan','Rei dos rakshasas de Lanka, dez cabeças.','o obstáculo, o degrau'],
+ ['vibhishana','Vibhishana','Vibhíchana','lan','Irmão justo de Ravana; muda de lado.','a vontade alinhada ao Dharma'],
+ ['kumbhakarna','Kumbhakarna','Kumbhakárna','lan','Irmão gigante que dorme quase sempre.','a preguiça e a gula'],
+ ['indrajit','Indrajit','Índradjit','lan','Filho de Ravana, guerreiro invisível.','a ilusão, o mau pensamento'],
+ ['prahasta','Prahasta','Prahásta','lan','Comandante do exército de Ravana.','a cólera'],
+ ['shurpanakha','Shurpanakha','Churpanákha','lan','Irmã de Ravana; desencadeia o rapto.','o desejo rejeitado'],
+ ['maricha','Maricha','Marítcha','lan','Demônio que vira o veado de ouro.','a ilusão do desejo'],
+ ['mandodari','Mandodari','Mandôdari','lan','Esposa principal de Ravana.','o luto'],
+ ['guha','Guha','Gúha','ali','Rei dos caçadores da floresta.','a sabedoria simples'],
+ ['jatayu','Jatayu','Djatáiu','ali','Rei dos abutres, amigo de Dasharatha.','o heroísmo em qualquer espécie'],
+ ['hanuman','Hanuman','Hánuman','ali','Macaco, filho do Vento; mensageiro de Rama.','a devoção em ação'],
+ ['sugriva','Sugriva','Sugríva','ali','Rei legítimo dos macacos de Kishkindha.','a aliança justa'],
+ ['vali','Vali','Váli','ali','Irmão usurpador de Sugriva.','o poder injusto'],
+ ['jambavan','Jambavan','Djambávan','ali','Rei dos ursos, sábio conselheiro.','a experiência'],
+ ['nala','Nala','Nála','ali','Macaco filho do arquiteto celeste; constrói a ponte.','não ser tragado pela matéria']
+];
+const cast=document.getElementById('cast');
+cast.innerHTML=CAST.map(([k,n,p,g,d,s])=>`<div class="who" data-g="${g}"><div class="av">${svgAv(k)}</div><h5>${n}<small>(${p})</small></h5><p>${d}<br><b>Simboliza:</b> ${s}</p></div>`).join('');
+const ceu=['narayana','rama','sita'];
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ const f=b.dataset.f;[...cast.children].forEach((w,i)=>{const k=CAST[i][0];w.hidden=!(f==='todos'||w.dataset.g===f||(f==='ceu'&&ceu.includes(k)))});
+}));
+
+/* ---------- mapas mentais ---------- */
+const MM={
+ geral:{c:'Ramayana',av:'rama',b:[
+  {t:'O que é',k:'blue',i:['Poema de <b>24 mil versos</b>, 7 cantos','Atribuído a <b>Valmiki</b>','"O espírito da própria Índia"']},
+  {t:'A lei',k:'ora',i:['<b>Dharma</b>: o fio do colar','Promessa cumprida = cosmos','Nem Deus está acima dele']},
+  {t:'O herói',k:'grn',i:['<b>Rama</b>, 7º avatar','Rei do povo e de si','Modelo moral (chave mística)']},
+  {t:'O obstáculo',k:'pink',i:['<b>Ravana</b>, dez cabeças','Generais = vícios','No fim: o degrau']},
+  {t:'A jornada',k:'ind',i:['Exílio de <b>14 anos</b>','Rapto de Sita, aliança com Hanuman','Ponte, guerra, retorno']},
+  {t:'O sentido',k:'teal',i:['Sita = a <b>alma</b>','O homem esquece que é divino','Vencer Ravana = lembrar']}
+ ]},
+ b1:{c:'Antes da história',av:'narayana',b:[
+  {t:'No cânone',k:'blue',i:['Ramayana: 24 mil versos','Mahabharata: 100 mil (4×)','Entre os 20 maiores clássicos']},
+  {t:'Períodos',k:'ora',i:['Védico: 1200–600 a.C.','Épico: 600 a.C.–200 d.C.','Escolas: seis darshanas']},
+  {t:'Memória',k:'grn',i:['Brâmanes decoravam tudo','Escrever = decadência','Origem: com a Índia']},
+  {t:'Trimurti',k:'pink',i:['Brahma cria','Vishnu conserva','Shiva transforma']},
+  {t:'Do Uno ao múltiplo',k:'ind',i:['<b>Narayana</b>, a fonte','Avatares descem à Terra','Rama: o 7º']},
+  {t:'Três leituras',k:'teal',i:['Histórica','Mítica (símbolo)','Mística (modelo)']}
+ ]},
+ b2:{c:'O Dharma',av:'bhrigu',b:[
+  {t:'O que é',k:'blue',i:['Cosmos, não caos','Fio que atravessa os seres','Pode mais que os deuses']},
+  {t:'A guerra',k:'ora',i:['Asuras da seca','Dasharatha luta pelos deuses','Kaikeyi conduz o carro']},
+  {t:'Os dois pedidos',k:'grn',i:['Kaikeyi salva o príncipe','Ganha dois pedidos','<b>Guarda para depois</b>']},
+  {t:'A hospitalidade',k:'pink',i:['Esposa do brâmane abriga dois asuras','Narayana a mata','Rompe o Dharma']},
+  {t:'A maldição',k:'ind',i:['Nascer como homem','Ser separado da esposa','Narayana <b>se curva</b>']},
+  {t:'Lição',k:'teal',i:['Um homem com o Dharma pode contra Deus','O Dharma não perdoa']}
+ ]},
+ b3:{c:'A brecha humana',av:'ravana',b:[
+  {t:'Sem herdeiros',k:'blue',i:['Dasharatha e três esposas','Vasishtha invoca os deuses']},
+  {t:'Tapas de Ravana',k:'pink',i:['10 mil anos de sacrifício','Uma cabeça a cada mil anos','Brahma obrigado a ceder']},
+  {t:'Os três pedidos',k:'ora',i:['Ravana: invencível (menos por homens)','Vibhishana: querer = Dharma','Kumbhakarna: sono']},
+  {t:'O caos',k:'ind',i:['Ravana vence os deuses','Indrajit prende Indra','"Ele não falou dos homens"']},
+  {t:'Narayana desce',k:'grn',i:['Quatro filhos, quatro atributos','Rama, Bharata, Lakshmana, Shatrughna','Lakshmi como Sita']},
+  {t:'O arco',k:'teal',i:['Vishvamitra leva os meninos','Rama quebra o arco de Shiva','Casa com Sita']}
+ ]},
+ b4:{c:'Curvar-se ao Dharma',av:'bharata',b:[
+  {t:'A intriga',k:'pink',i:['Véspera da coroação','Manthara envenena Kaikeyi','Bharata rei · Rama 14 anos fora']},
+  {t:'O argumento',k:'blue',i:['Promessa quebrada = Dharma rachado','"Cumpre o teu, deixa que eu cumpra o meu"']},
+  {t:'O perdão',k:'grn',i:['Pede ao pai que retire a maldição','Kaikeyi: mão invisível do Dharma']},
+  {t:'As sandálias',k:'ora',i:['Bharata recusa o trono','Governa em nome de Rama']},
+  {t:'O guardião',k:'ind',i:['Lakshmana vela 14 anos','Guha, rei da floresta']},
+  {t:'A relva',k:'teal',i:['O rio arranca troncos rígidos','A relva que se curva fica']}
+ ]},
+ b5:{c:'Do rapto à guerra',av:'hanuman',b:[
+  {t:'A ilusão',k:'pink',i:['Shurpanakha rejeitada','Maricha: veado de ouro','O falso asceta']},
+  {t:'O rapto',k:'ora',i:['Sita sai do círculo','Carro voador para Lanka','Jatayu morre lutando']},
+  {t:'Os aliados',k:'grn',i:['Anciã indica Sugriva','Vali vencido','Macacos e ursos buscam Sita']},
+  {t:'Hanuman',k:'blue',i:['Salto até Lanka','Sita não foge sozinha','"Eu vejo o Dharma"']},
+  {t:'A ponte',k:'teal',i:['Desânimo vencido','Nala: pedras que flutuam','Caminhar sobre a matéria']},
+  {t:'Vícios × virtudes',k:'ind',i:['Prahasta (cólera) × Nala','Kumbhakarna (gula) × Rama','Indrajit (ilusão) × Hanuman']}
+ ]},
+ b6:{c:'O sentido de tudo',av:'sita',b:[
+  {t:'Ravana e o Tempo',k:'pink',i:['"Morro por amor"','Kala recua','Sempre haverá um Ravana']},
+  {t:'A carta',k:'blue',i:['Não foi descuido','Homens = minas de Narayana','"O poeta, os atores e a peça"']},
+  {t:'O rei servidor',k:'ora',i:['11 mil anos de reinado','Boatos sobre Sita','Separação: a maldição se cumpre']},
+  {t:'Valmiki',k:'grn',i:['Desperta do cupinzeiro','Acolhe Sita','Lava e Kusha cantam o poema']},
+  {t:'Sita volta à Terra',k:'teal',i:['Prova a inocência','A Mãe Terra a recolhe']},
+  {t:'Retorno',k:'ind',i:['Rama entra no Sarayu','Volta a ser Narayana','Hanuman fica, imortal']}
+ ]}
+};
+const TONE={blue:'var(--blue)',ora:'var(--ora)',grn:'var(--grn)',pink:'var(--pink)',ind:'var(--ind)',teal:'var(--teal)'};
+const mms=[];
+document.querySelectorAll('.mm[data-mm]').forEach(el=>{
+ const d=MM[el.dataset.mm];if(!d)return;
+ const nd=b=>`<div class="nd" style="border-color:color-mix(in srgb,${TONE[b.k]} 35%,var(--line))" data-k="${b.k}"><h5 style="color:${TONE[b.k]}"><i style="background:${TONE[b.k]}"></i>${b.t}</h5><ul>${b.i.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+ const L=d.b.filter((_,i)=>i%2===0),R=d.b.filter((_,i)=>i%2===1);
+ el.innerHTML=`<svg aria-hidden="true"></svg><div class="col L">${L.map(nd).join('')}</div><div class="ctr">${d.av?svgAv(d.av):''}<span>${d.c}</span></div><div class="col R">${R.map(nd).join('')}</div>`;
+ mms.push(el);
+});
+function drawMM(el){
+ const s=el.querySelector(':scope>svg'),c=el.querySelector('.ctr');if(!s||!c)return;
+ if(innerWidth<=760){s.innerHTML='';return}
+ const b=el.getBoundingClientRect(),cr=c.getBoundingClientRect();
+ const cx=cr.left-b.left+cr.width/2,cy=cr.top-b.top+cr.height/2,r=cr.width/2;
+ let p='';
+ el.querySelectorAll('.nd').forEach(n=>{
+  const q=n.getBoundingClientRect(),left=n.parentElement.classList.contains('L');
+  const x2=left?q.right-b.left:q.left-b.left,y2=q.top-b.top+Math.min(22,q.height/2);
+  const x1=left?cx-r+2:cx+r-2,y1=cy+(y2-cy)*.25,mx=(x1+x2)/2;
+  p+=`<path d="M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}" stroke="${TONE[n.dataset.k]}" stroke-width="2" fill="none" opacity=".55"/><circle cx="${x2}" cy="${y2}" r="3.5" fill="${TONE[n.dataset.k]}"/>`;
+ });
+ s.innerHTML=p;
+}
+const roMM=new ResizeObserver(es=>es.forEach(e=>drawMM(e.target)));
+mms.forEach(m=>roMM.observe(m));
+addEventListener('load',()=>mms.forEach(drawMM));
+
+
+/* ---------- redes com setas (esquemas) ---------- */
+let NID=0;
+function drawNet(n){
+ const s=n.querySelector(':scope>svg');if(!s)return;
+ const b=n.getBoundingClientRect();const id='ah'+(n.dataset.nid||(n.dataset.nid=++NID));
+ let p=`<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--mut)"/></marker></defs>`,lb='';
+ const box=k=>{const e=n.querySelector(`[data-id="${k}"]`);if(!e)return null;const r=e.getBoundingClientRect();return {x:r.left-b.left+r.width/2,y:r.top-b.top+r.height/2,w:r.width/2+5,h:r.height/2+5}};
+ const edge=(o,dx,dy)=>{const tx=dx?o.w/Math.abs(dx):1e9,ty=dy?o.h/Math.abs(dy):1e9,t=Math.min(tx,ty);return [o.x+dx*t,o.y+dy*t]};
+ (n.dataset.links||'').split(';').filter(Boolean).forEach(l=>{
+  const [ab,t='']=l.split('|');const [a,c]=ab.split('>');const A=box(a),B=box(c);if(!A||!B)return;
+  let dx=B.x-A.x,dy=B.y-A.y;const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;
+  const [x1,y1]=edge(A,dx,dy),[x2,y2]=edge(B,-dx,-dy);
+  p+=`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}" style="stroke:var(--mut);stroke-width:1.6;fill:none" marker-end="url(#${id})"/>`;
+  const seg=Math.hypot(x2-x1,y2-y1);
+  if(t&&(Math.abs(dx)<.2||t.length*(innerWidth<=520?10.5:11.5)*.62+10<seg-6||Math.abs(dy)<.2&&innerWidth>520)){const mx=(x1+x2)/2,my=(y1+y2)/2-(Math.abs(dy)<.2?11:0),fs=innerWidth<=520?10.5:11.5,w=t.length*fs*.62+10;
+   lb+=`<rect class="lbg" x="${(mx-w/2).toFixed(1)}" y="${(my-fs*.75).toFixed(1)}" width="${w.toFixed(1)}" height="${(fs*1.5).toFixed(1)}" rx="4"/><text x="${mx.toFixed(1)}" y="${(my+fs*.38).toFixed(1)}" text-anchor="middle">${t}</text>`}
+ });
+ s.innerHTML=p+lb;
+}
+const nets=[...document.querySelectorAll('.net')];
+const roNet=new ResizeObserver(es=>es.forEach(e=>drawNet(e.target)));
+nets.forEach(x=>roNet.observe(x));
+addEventListener('load',()=>nets.forEach(drawNet));
+
+/* ---------- pinturas: aviso quando a imagem externa não carrega ---------- */
+document.querySelectorAll('figure.pint img').forEach(im=>{
+ const f=()=>{const a=im.parentElement;a.outerHTML=`<div class="im"><div class="fb2">Pintura em domínio público (Wikimedia Commons).<br>Aparece na versão publicada no GitHub; esta prévia não carrega imagens externas.<br><a href="${a.href}">ver a imagem na Wikimedia</a></div></div>`};
+ if(im.complete&&im.naturalWidth===0)f();else im.addEventListener('error',f);
+});
+
+/* ---------- sumário, progresso, gaveta ---------- */
+const body=document.body,btn=document.getElementById('tocbtn'),scrim=document.getElementById('scrim'),toc=document.getElementById('toc');
+const setOpen=v=>{body.classList.toggle('open',v);btn.setAttribute('aria-expanded',v)};
+btn.addEventListener('click',()=>setOpen(!body.classList.contains('open')));
+scrim.addEventListener('click',()=>setOpen(false));
+addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
+toc.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setOpen(false)));
+const links=[...toc.querySelectorAll('a')],now=document.getElementById('now'),prog=document.getElementById('prog');
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id='#'+e.target.id;links.forEach(a=>{const on=a.getAttribute('href')===id;a.classList.toggle('on',on);if(on)now.textContent=a.firstChild.textContent.trim()})}})},{rootMargin:'-30% 0px -60% 0px'});
+secs.forEach(s=>spy.observe(s));
+const onScroll=()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100||0)+'%'};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+</body>
+</html>
